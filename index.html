@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nomenclature Lab | Lava Lab Science</title>
+<style>
+:root{--bg:#0a1120;--bg2:#0d1628;--panel:#101a2e;--line:#20304b;--line2:#2c4064;--text:#e6eef9;--muted:#94a7c2;--dim:#62759a;
+--teal:#2dd4bf;--teal-d:#0e3b39;--violet:#a78bfa;--violet-d:#2a2350;--amber:#fbbf24;--amber-d:#3a2f0f;--rose:#fb7185;--rose-d:#3d1722;
+--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background-color:var(--bg);color:var(--text);font:15px/1.5 var(--sans);
+background-image:linear-gradient(rgba(140,170,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,220,.05) 1px,transparent 1px);background-size:32px 32px;
+padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
+.brand{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(90deg,var(--teal),var(--violet),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;margin:0 0 8px 2px}
+.hero{background:linear-gradient(135deg,rgba(45,212,191,.09),rgba(167,139,250,.07) 55%,rgba(251,191,36,.05));border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.hero h1{margin:0;font-size:clamp(25px,4vw,34px);line-height:1.1;letter-spacing:-.01em}
+.hero p{margin:6px 0 0;color:var(--muted);max-width:58ch}
+.hero-demo{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:clamp(14px,2.2vw,17px)}
+.hero-demo .f{color:var(--teal)}.hero-demo .n{color:var(--text)}.hero-demo .p{color:var(--violet)}
+.hero-demo span::before{display:inline-block;width:5.5em;color:var(--dim);font-size:.72em;font-family:var(--sans)}
+.hero-demo .f::before{content:"formula"}.hero-demo .n::before{content:"name"}.hero-demo .p::before{content:"ion pair"}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--muted);font-weight:600;min-height:44px}
+.tab[aria-selected="true"]{color:#06221f;background:var(--teal);border-color:var(--teal)}
+.tab.q[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#2a1f02}
+.sec{display:none}.sec.on{display:block}
+.sec-head h2{margin:0 0 4px;font-size:21px}
+.sec-head p{margin:0 0 12px;color:var(--muted);max-width:78ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:14px;align-items:start}
+@media (max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:rgba(16,26,46,.94);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.side{display:grid;gap:12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--teal)}
+.card p{margin:0 0 8px;color:var(--muted)}.card p:last-child{margin-bottom:0}
+.card b{color:var(--text)}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+table.ref{width:100%;border-collapse:collapse;font-size:14px}
+table.ref td,table.ref th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ref th{color:var(--dim);font-weight:600;font-size:12.5px}
+table.ref td.mono{white-space:nowrap}
+tr.hl td{background:rgba(251,191,36,.12)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{background:none;border:0;border-radius:8px;padding:8px 12px;min-height:40px;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--line2);color:var(--text)}
+.toggle{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;color:var(--muted)}
+.toggle i{width:34px;height:20px;border-radius:10px;background:var(--line2);position:relative;flex:none}
+.toggle i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:left .15s}
+.toggle.on{color:var(--text)}.toggle.on i{background:var(--amber)}.toggle.on i::after{left:17px;background:#2a1f02}
+.tally{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.prompt{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.plabel{font-size:13px;color:var(--dim)}
+.pbig{font-size:clamp(24px,5vw,34px);font-weight:650;line-height:1.25;word-break:break-word}
+.pbig.mono{font-family:var(--mono);color:var(--teal)}
+/* tile board */
+.board{margin:4px 0 12px}
+.rows{overflow-x:auto;padding:6px 4px 10px}
+.row{display:flex;position:relative;height:58px;width:max-content;min-width:100%}
+.row.cat{margin-bottom:7px;z-index:2}
+.tile{position:relative;flex:none;height:56px;border-radius:9px;border:1.5px solid;display:flex;align-items:center;justify-content:center;padding:0;background:none}
+.tile .lbl{font-family:var(--mono);font-size:14px;font-weight:650;white-space:nowrap;pointer-events:none}
+.tile.cat{background:var(--teal-d);border-color:var(--teal);color:#bff7ee}
+.tile.cat .lbl{margin-top:-8px}
+.tile.an{background:var(--violet-d);border-color:var(--violet);color:#e2d9ff}
+.tile.an .lbl{margin-top:8px}
+.tile.h{background:var(--amber-d);border-color:var(--amber);color:#ffe7a6}
+.tile.poly{box-shadow:inset 0 0 0 4px rgba(10,17,32,.55),inset 0 0 0 5px currentColor}
+.tile.unk{border-style:dashed;background:rgba(45,212,191,.06)}
+.pegs{position:absolute;left:0;right:0;display:flex;pointer-events:none}
+.pegs i{flex:1;display:flex;justify-content:center}
+.tile.cat .pegs{bottom:-11px}
+.tile.cat .pegs i::before{content:"+";display:block;width:18px;height:18px;border-radius:50%;background:var(--teal);color:#04201c;font:800 14px/18px var(--sans);text-align:center}
+.tile.h .pegs i::before{background:var(--amber);color:#2a1f02}
+.tile.unk .pegs i::before{content:"?";background:var(--line2);color:var(--text)}
+.tile.an .pegs{top:-1.5px}
+.tile.an .pegs i::before{content:"\2212";display:block;width:22px;height:12px;border-radius:0 0 12px 12px;background:var(--bg);border:1.5px solid var(--violet);border-top:0;color:var(--violet);font:800 12px/9px var(--sans);text-align:center}
+button.tile:active{transform:scale(.97)}
+.row.empty{border:1.5px dashed var(--line2);border-radius:9px;align-items:center;justify-content:center;color:var(--dim);font-size:13px;width:100%}
+.excess{position:absolute;top:-4px;bottom:-4px;border:2px dashed var(--rose);border-radius:10px;background:rgba(251,113,133,.13);pointer-events:none}
+.bal{font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;display:inline-block}
+.bal.ok{color:var(--teal);background:rgba(45,212,191,.1)}
+.bal.bad{color:var(--rose);background:rgba(251,113,133,.1)}
+.bal.neutral{color:var(--muted);background:rgba(148,167,194,.08)}
+/* chips */
+.chips,.tray{display:grid;gap:10px;margin-bottom:12px}
+.slab{font-size:12.5px;color:var(--dim);margin-bottom:5px}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px}
+.chip,.tbtn{background:var(--bg2);border:1.5px solid var(--line2);border-radius:10px;padding:8px 13px;min-height:44px;min-width:44px;color:var(--text)}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#2a1f02;font-weight:650}
+.tbtn{font-family:var(--mono);font-size:16px;font-weight:650}
+.tbtn.cat{border-color:rgba(45,212,191,.55);color:#bff7ee}
+.tbtn.an{border-color:rgba(167,139,250,.6);color:#e2d9ff}
+.tbtn.h{border-color:rgba(251,191,36,.6);color:#ffe7a6}
+.tbtn.on{box-shadow:0 0 0 2px var(--amber)}
+.hint{font-size:13px;color:var(--dim);margin:-4px 0 10px}
+.readout{display:grid;gap:6px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(13,22,40,.7)}
+.readout div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.readout dt{width:6.5em;flex:none;font-size:12.5px;color:var(--dim)}
+.readout dd{margin:0;font-family:var(--mono);font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border-radius:10px;padding:10px 16px;min-height:44px;font-weight:650;border:1.5px solid var(--line2);background:var(--bg2);color:var(--text)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#04201c}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#2a1f02}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.big{padding:12px 22px;font-size:16px}
+.fb{margin-top:12px;padding:11px 14px;border-radius:10px;border:1px solid}
+.fb.ok{border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.08)}
+.fb.bad{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.08)}
+.fb.info{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.07)}
+.fb b{margin-right:4px}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line2);border-radius:10px;overflow:hidden}
+.stepper button{width:46px;height:44px;border:0;background:var(--bg2);font-size:20px;font-weight:700}
+.stepper span{min-width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700}
+.atoms{display:flex;flex-wrap:wrap;gap:12px 22px;margin:2px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(13,22,40,.7);min-height:64px}
+.agrp{display:flex;flex-direction:column;gap:4px}
+.adots{display:flex;flex-wrap:wrap;gap:4px;max-width:260px}
+.dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px var(--mono)}
+.dot.t{background:var(--teal-d);border:1.5px solid var(--teal);color:#bff7ee}
+.dot.v{background:var(--violet-d);border:1.5px solid var(--violet);color:#e2d9ff}
+.dot.a{background:var(--amber-d);border:1.5px solid var(--amber);color:#ffe7a6}
+.acount{font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+.prefixes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.prefixes div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center;font-size:13px}
+.prefixes b{display:block;font-family:var(--mono);color:var(--amber)}
+/* periodic table */
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;margin:4px 0 8px}
+.pe{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;background:rgba(13,22,40,.8);color:var(--dim);font:600 clamp(7px,1.9vw,10px) var(--mono);padding:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.pe.fx{background:var(--teal-d);border-color:var(--teal);color:#bff7ee}
+.pe.vr{background:var(--amber-d);border-color:var(--amber);color:#ffe7a6}
+.pe.an{background:var(--violet-d);border-color:var(--violet);color:#e2d9ff}
+.pe.nm{border-color:var(--violet);color:#c9bdf5}
+.pe.sel{outline:2px solid var(--text);outline-offset:1px}
+.ptcap{font-size:13.5px;min-height:2.6em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid}
+.legend .lf::before{background:var(--teal-d);border-color:var(--teal)}
+.legend .lv::before{background:var(--amber-d);border-color:var(--amber)}
+.legend .la::before{background:var(--violet-d);border-color:var(--violet)}
+.legend .ln::before{border-color:var(--violet)}
+/* ion trainer */
+.fcard{perspective:1200px;height:210px;margin-bottom:12px;cursor:pointer}
+.fcard .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fcard.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg2);padding:14px;text-align:center}
+.face.back{transform:rotateY(180deg);border-color:var(--violet)}
+.face .big{font-size:clamp(28px,7vw,44px);font-weight:700}
+.face .big.mono{color:var(--teal)}
+.face small{color:var(--dim)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:520px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{min-height:78px;border-radius:12px;border:1.5px solid var(--line2);background:repeating-linear-gradient(45deg,var(--bg2) 0 8px,#101c33 8px 16px);font-size:15px;padding:6px;word-break:break-word}
+.mcard.open{background:var(--bg2);border-color:var(--amber)}
+.mcard.open.f,.mcard.done.f{font-family:var(--mono);font-size:18px;color:var(--teal)}
+.mcard.done{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.5);opacity:.75}
+.timer{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 12px}
+.timer i{display:block;height:100%;background:var(--amber);transition:width 1s linear}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.opt{min-height:56px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg2);font-size:17px;padding:8px}
+.opt.f{font-family:var(--mono);font-size:19px}
+.opt.right{border-color:var(--teal);background:rgba(45,212,191,.15)}
+.opt.wrong{border-color:var(--rose);background:rgba(251,113,133,.15)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.ladder div{border:1px solid var(--line);border-radius:9px;padding:8px 4px;text-align:center;font-size:13px;background:var(--bg2)}
+.ladder div.on{border-color:var(--amber);background:var(--amber-d)}
+.ladder .mono{display:block;font-size:15px;color:var(--teal)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.pcards .panel{padding:12px}
+.pcards h4{margin:0 0 6px;font-size:14px;color:var(--amber)}
+.pcards p{margin:0;font-size:14px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid}
+.badge.in{color:var(--teal);border-color:var(--teal)}
+.badge.out{color:var(--muted);border-color:var(--line2)}
+/* quiz */
+.qhead{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.qprog{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.qprog i{display:block;height:100%;background:var(--amber)}
+.step{font-size:14px;color:var(--amber);margin:14px 0 8px;font-weight:700}
+.flow{display:grid;gap:7px}
+.fnode{border:1.5px solid var(--line2);border-radius:11px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--bg2)}
+.fnode .q{flex:1 1 240px}
+.fnode.cur{border-color:var(--amber)}
+.fnode.ok{border-color:rgba(45,212,191,.55)}
+.fnode.bad{border-color:var(--rose)}
+.fnode.auto{border-style:dashed;color:var(--muted)}
+.fnode .why{flex-basis:100%;font-size:13.5px;color:var(--rose)}
+.fnode .ans{font-weight:700;font-size:14px}
+.fnode.ok .ans{color:var(--teal)}.fnode.bad .ans{color:var(--rose)}
+.yn{display:flex;gap:6px}
+.yn button{min-width:64px}
+.leaf{border:1.5px solid var(--amber);background:var(--amber-d);border-radius:11px;padding:10px 12px;font-size:14.5px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:5px}
+.fld input{width:100%;background:var(--bg2);border:1.5px solid var(--line2);border-radius:10px;color:var(--text);font:16px var(--mono);padding:10px 12px;min-height:46px}
+.fld small{display:block;color:var(--dim);font-size:12.5px;margin-top:5px}
+.fprev{display:block;font-family:var(--mono);font-size:20px;color:var(--teal);min-height:1.5em;margin-top:4px}
+.pairin{display:grid;grid-template-columns:56px minmax(0,1fr) auto 56px minmax(0,1fr);gap:6px;align-items:center}
+.pairin span{color:var(--dim);font-weight:700}
+@media (max-width:460px){.pairin{grid-template-columns:48px minmax(0,1fr);}.pairin span{display:none}}
+.grade{display:grid;gap:8px;margin-top:12px}
+.gline{padding:9px 12px;border-radius:10px;border:1px solid;font-size:14.5px}
+.gline.ok{border-color:rgba(45,212,191,.5);background:rgba(45,212,191,.07)}
+.gline.bad{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.07)}
+.gline .mono{font-size:15.5px}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:14px}
+.score .pct{font-size:52px;font-weight:800;font-family:var(--mono);line-height:1}
+.band{font-size:20px;font-weight:750}
+.band.m{color:var(--teal)}.band.p{color:var(--amber)}.band.r{color:var(--rose)}
+.qset{display:grid;gap:14px}
+ol.flowref{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+ol.flowref li{margin-bottom:6px}
+ol.flowref span{display:block;color:var(--dim);font-size:13px}
+footer{margin-top:26px;color:var(--dim);font-size:12.5px;text-align:center}
+@media (prefers-reduced-motion:reduce){.fcard .in,.toggle i::after,.timer i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">Lava Lab Science</div>
+<header class="hero">
+  <div>
+    <h1>Nomenclature Lab</h1>
+    <p>Name it, write the formula, balance the ions. Practice each naming type, drill the polyatomic ions, then put it all together in the quiz.</p>
+  </div>
+  <div class="hero-demo" aria-label="Example: Fe2(SO4)3 is iron(III) sulfate, ion pair 2 Fe3+ plus 3 SO4 2-">
+    <span class="f">Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span>
+    <span class="n">iron(III) sulfate</span>
+    <span class="p">2 Fe<sup>3+</sup> + 3 SO<sub>4</sub><sup>2−</sup></span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" data-tab="t1" aria-selected="true">Type I</button>
+  <button class="tab" role="tab" data-tab="t2" aria-selected="false">Type II</button>
+  <button class="tab" role="tab" data-tab="t3" aria-selected="false">Type III</button>
+  <button class="tab" role="tab" data-tab="tp" aria-selected="false">Polyatomic</button>
+  <button class="tab" role="tab" data-tab="ta" aria-selected="false">Acids</button>
+  <button class="tab" role="tab" data-tab="ti" aria-selected="false">Ion trainer</button>
+  <button class="tab q" role="tab" data-tab="tq" aria-selected="false">Quiz</button>
+</nav>
+
+<!-- TYPE I -->
+<section class="sec on" id="t1" role="tabpanel">
+  <div class="sec-head"><h2>Type I: metal with one charge + nonmetal</h2>
+  <p>The metal always forms the same ion, so the name does not need to say its charge.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side">
+      <div class="panel card"><h3>The rule</h3>
+        <p><b>Name:</b> metal name + nonmetal root + <b>-ide</b>. <span class="mono">CaCl<sub>2</sub></span> is calcium chloride.</p>
+        <p><b>Formula:</b> add ions until the total positive charge equals the total negative charge. The number of each tile is its subscript.</p></div>
+      <div class="panel card"><h3>Charges you can predict</h3>
+        <table class="ref"><tr><th>Where</th><th>Ion charge</th></tr>
+        <tr><td>Group 1 (Li, Na, K, Rb, Cs)</td><td class="mono">1+</td></tr>
+        <tr><td>Group 2 (Be, Mg, Ca, Sr, Ba)</td><td class="mono">2+</td></tr>
+        <tr><td>Al, Ga</td><td class="mono">3+</td></tr>
+        <tr><td>Zn (always) / Ag (always)</td><td class="mono">2+ / 1+</td></tr>
+        <tr><td>Group 15 (N, P)</td><td class="mono">3−</td></tr>
+        <tr><td>Group 16 (O, S, Se)</td><td class="mono">2−</td></tr>
+        <tr><td>Group 17 (F, Cl, Br, I)</td><td class="mono">1−</td></tr></table></div>
+      <div class="panel card ptbox"><h3>Periodic table</h3><div class="pt" data-pt></div><p class="ptcap">Tap an element to see its charge.</p>
+        <div class="legend"><span class="lf">one charge</span><span class="lv">variable charge</span><span class="la">forms an anion</span></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- TYPE II -->
+<section class="sec" id="t2" role="tabpanel">
+  <div class="sec-head"><h2>Type II: metal with more than one charge + nonmetal</h2>
+  <p>These metals can form more than one ion, so the name uses a Roman numeral to say which one. The numeral is the charge on one metal ion.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side">
+      <div class="panel card"><h3>Finding the Roman numeral</h3>
+        <p>1. Find the total negative charge from the anions.</p>
+        <p>2. The metal ions must add up to the same positive charge.</p>
+        <p>3. Divide by the number of metal atoms. That is the numeral.</p>
+        <p><span class="mono">Fe<sub>2</sub>O<sub>3</sub></span>: 3 × 2− = 6−. Two Fe share 6+, so each is 3+. Iron(III) oxide.</p></div>
+      <div class="panel card"><h3>Common variable-charge metals</h3>
+        <table class="ref"><tr><th>Metal</th><th>Ions</th></tr>
+        <tr><td>iron</td><td class="mono">Fe<sup>2+</sup>, Fe<sup>3+</sup></td></tr>
+        <tr><td>copper</td><td class="mono">Cu<sup>+</sup>, Cu<sup>2+</sup></td></tr>
+        <tr><td>cobalt, chromium, manganese, nickel</td><td class="mono">2+, 3+</td></tr>
+        <tr><td>tin, lead</td><td class="mono">2+, 4+</td></tr>
+        <tr><td>gold</td><td class="mono">Au<sup>+</sup>, Au<sup>3+</sup></td></tr>
+        <tr><td>titanium</td><td class="mono">2+, 3+, 4+</td></tr>
+        <tr><td>mercury</td><td class="mono">Hg<sub>2</sub><sup>2+</sup> (I), Hg<sup>2+</sup> (II)</td></tr></table>
+        <p style="margin-top:8px">Mercury(I) is a pair of Hg atoms that travel together as Hg<sub>2</sub><sup>2+</sup>, so mercury(I) oxide is <span class="mono">Hg<sub>2</sub>O</span>.</p></div>
+      <div class="panel card ptbox"><h3>Periodic table</h3><div class="pt" data-pt></div><p class="ptcap">Tap an element to see its charge.</p>
+        <div class="legend"><span class="lf">one charge</span><span class="lv">variable charge</span><span class="la">forms an anion</span></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- TYPE III -->
+<section class="sec" id="t3" role="tabpanel">
+  <div class="sec-head"><h2>Type III: two nonmetals (molecular)</h2>
+  <p>Nonmetals share electrons instead of forming ions, so there are no charges to balance. Prefixes tell you how many atoms of each element are in the molecule.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side">
+      <div class="panel card"><h3>The rule</h3>
+        <p>First element keeps its name. Second element ends in <b>-ide</b>. Use a prefix for each count.</p>
+        <p>No <b>mono-</b> on the first element. Drop the final a or o of a prefix before “oxide”: pentoxide, monoxide.</p></div>
+      <div class="panel card"><h3>Prefixes</h3>
+        <div class="prefixes"><div><b>1</b>mono</div><div><b>2</b>di</div><div><b>3</b>tri</div><div><b>4</b>tetra</div><div><b>5</b>penta</div><div><b>6</b>hexa</div><div><b>7</b>hepta</div><div><b>8</b>octa</div><div><b>9</b>nona</div><div><b>10</b>deca</div></div></div>
+      <div class="panel card"><h3>Known by common name</h3>
+        <table class="ref"><tr><td class="mono">H<sub>2</sub>O</td><td>water</td></tr><tr><td class="mono">NH<sub>3</sub></td><td>ammonia</td></tr><tr><td class="mono">H<sub>2</sub>O<sub>2</sub></td><td>hydrogen peroxide</td></tr><tr><td class="mono">CH<sub>4</sub></td><td>methane</td></tr></table></div>
+      <div class="panel card"><h3>Diatomic elements: HONClBrIF</h3>
+        <table class="ref"><tr><th>Element</th><th>Formula</th><th>State at 25 °C</th></tr>
+        <tr><td>hydrogen</td><td class="mono">H<sub>2</sub></td><td>gas</td></tr><tr><td>oxygen</td><td class="mono">O<sub>2</sub></td><td>gas</td></tr><tr><td>nitrogen</td><td class="mono">N<sub>2</sub></td><td>gas</td></tr><tr><td>chlorine</td><td class="mono">Cl<sub>2</sub></td><td>gas</td></tr><tr><td>bromine</td><td class="mono">Br<sub>2</sub></td><td>liquid</td></tr><tr><td>iodine</td><td class="mono">I<sub>2</sub></td><td>solid</td></tr><tr><td>fluorine</td><td class="mono">F<sub>2</sub></td><td>gas</td></tr></table></div>
+    </aside>
+  </div>
+</section>
+
+<!-- POLYATOMIC -->
+<section class="sec" id="tp" role="tabpanel">
+  <div class="sec-head"><h2>Compounds with polyatomic ions</h2>
+  <p>A polyatomic ion is a group of atoms with one overall charge. Treat it as a single tile: it keeps its name, and it gets parentheses when you need more than one.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side">
+      <div class="panel card"><h3>The rule</h3>
+        <p><b>Name:</b> cation name + anion name. Polyatomic names never change: <span class="mono">NaNO<sub>3</sub></span> is sodium nitrate.</p>
+        <p><b>Parentheses:</b> only around a polyatomic ion you need more than one of: <span class="mono">Ca(NO<sub>3</sub>)<sub>2</sub></span>, but <span class="mono">CaSO<sub>4</sub></span>.</p>
+        <p><b>Ammonium</b>, NH<sub>4</sub><sup>+</sup>, is the positive one. It takes the metal’s place.</p></div>
+      <div class="panel card"><h3>Your ion list</h3><div class="iontable"></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ACIDS -->
+<section class="sec" id="ta" role="tabpanel">
+  <div class="sec-head"><h2>Acids</h2>
+  <p>An acid is H<sup>+</sup> combined with an anion. Its name comes from the ending of the anion’s name.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side">
+      <div class="panel card"><h3>The three rules</h3>
+        <table class="ref" id="acidRules"><tr><th>Anion ends in</th><th>Acid name</th><th>Example</th></tr>
+        <tr data-rule="ide"><td class="mono">-ide</td><td>hydro___ic acid</td><td>chloride → hydrochloric acid</td></tr>
+        <tr data-rule="ate"><td class="mono">-ate</td><td>___ic acid</td><td>chlorate → chloric acid</td></tr>
+        <tr data-rule="ite"><td class="mono">-ite</td><td>___ous acid</td><td>chlorite → chlorous acid</td></tr></table>
+        <p style="margin-top:8px"><b>ate → ic, ite → ous.</b> Only -ide anions get hydro-.</p></div>
+      <div class="panel card"><h3>Roots that change</h3>
+        <p>sulfate → <b>sulfur</b>ic, sulfite → <b>sulfur</b>ous</p>
+        <p>phosphate → <b>phosphor</b>ic, phosphite → <b>phosphor</b>ous</p>
+        <p>sulfide → hydro<b>sulfur</b>ic</p></div>
+      <div class="panel card"><h3>Writing the formula</h3>
+        <p>Add H<sup>+</sup> ions until they cancel the anion’s charge. H goes first, and the anion never gets parentheses: <span class="mono">H<sub>2</sub>SO<sub>4</sub></span>, <span class="mono">H<sub>3</sub>PO<sub>4</sub></span>.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ION TRAINER -->
+<section class="sec" id="ti" role="tabpanel">
+  <div class="sec-head"><h2>Polyatomic ion trainer</h2>
+  <p>Learn the formula, the charge, and the name of each ion on your list. Look for the patterns first; they cut the memorizing in half.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side"><div class="panel card"><details><summary style="cursor:pointer;min-height:32px;color:var(--teal);font-weight:700">Show your ion list</summary><p class="hint" style="margin:6px 0">Hidden by default so it does not give away flashcard answers.</p><div class="iontable"></div></details></div></aside>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="sec" id="tq" role="tabpanel">
+  <div class="sec-head"><h2>Mixed quiz</h2>
+  <p>Every question starts the same way: decide what kind of compound it is. Then write the name or formula, and the balanced ion pair if it is ionic.</p></div>
+  <div class="grid2">
+    <div class="panel work"></div>
+    <aside class="side">
+      <div class="panel card"><h3>How to decide</h3>
+        <ol class="flowref">
+          <li><b>Is it an acid?</b> H written first with an anion, or the name ends in “acid”.<span>Yes: use the acid rules.</span></li>
+          <li><b>Does it start with a metal or NH<sub>4</sub><sup>+</sup>?</b><span>No: molecular (Type III), use prefixes.</span></li>
+          <li><b>Can the metal have more than one charge?</b><span>Yes: add a Roman numeral (Type II).</span></li>
+          <li><b>Is there a polyatomic ion?</b><span>Yes: keep the ion’s name; parentheses if more than one.</span></li>
+        </ol></div>
+      <div class="panel card"><h3>Typing tips</h3>
+        <p>Formulas: type numbers normally. <span class="mono">Fe2(SO4)3</span> shows as Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>. Capital letters matter: Co is cobalt, CO is carbon monoxide.</p>
+        <p>Ions: type the charge after the ion, like <span class="mono">Al3+</span>, <span class="mono">SO4 2-</span>, or <span class="mono">Cl-</span>.</p>
+        <p>Roman numerals: <span class="mono">iron(III) oxide</span> and <span class="mono">iron III oxide</span> both count.</p></div>
+    </aside>
+  </div>
+</section>
+
+<footer>Lava Lab Science · Nomenclature Lab · Runs offline in any modern browser. No login, no data collected.</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+const uniq=a=>Array.from(new Set(a));
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const lcm=(a,b)=>a*b/gcd(a,b);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fHTML=f=>esc(f).replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');
+function chg(q){const n=Math.abs(q);return (n===1?'':n)+(q>0?'+':'−')}
+const ionHTML=(f,q)=>fHTML(f)+'<sup>'+chg(q)+'</sup>';
+const ionLab=i=>ionHTML(i.f,i.q);
+const sameIon=(a,b)=>!!a&&!!b&&a.f===b.f&&a.q===b.q;
+const ROMAN=['','I','II','III','IV','V','VI','VII'];
+const PRE=['','mono','di','tri','tetra','penta','hexa','hepta','octa','nona','deca'];
+
+/* ---------- data ---------- */
+const FIXED=[['Li','lithium',1],['Na','sodium',1],['K','potassium',1],['Rb','rubidium',1],['Cs','cesium',1],['Ag','silver',1],
+['Be','beryllium',2],['Mg','magnesium',2],['Ca','calcium',2],['Sr','strontium',2],['Ba','barium',2],['Zn','zinc',2],
+['Al','aluminum',3],['Ga','gallium',3]].map(([f,name,q])=>({f,el:f,name,q,kind:'fixed'}));
+const VARM=[['Fe','iron',[2,3]],['Cu','copper',[1,2]],['Co','cobalt',[2,3]],['Cr','chromium',[2,3]],['Mn','manganese',[2,3]],
+['Ni','nickel',[2,3]],['Sn','tin',[2,4]],['Pb','lead',[2,4]],['Hg','mercury',[1,2]],['Au','gold',[1,3]],['Ti','titanium',[2,3,4]]];
+function varIon(m,ox){const s=m[0],base=m[1];
+  if(s==='Hg'&&ox===1)return{f:'Hg2',el:'Hg',base,ox,q:2,name:'mercury(I)',kind:'var',dimer:true};
+  return{f:s,el:s,base,ox,q:ox,name:base+'('+ROMAN[ox]+')',kind:'var'}}
+const MONO=[['F','fluorine','fluoride',-1],['Cl','chlorine','chloride',-1],['Br','bromine','bromide',-1],['I','iodine','iodide',-1],
+['O','oxygen','oxide',-2],['S','sulfur','sulfide',-2],['Se','selenium','selenide',-2],['N','nitrogen','nitride',-3],['P','phosphorus','phosphide',-3]]
+.map(([f,elName,name,q])=>({f,el:f,elName,name,q,kind:'mono'}));
+const POLY=[['NH4',1,'ammonium','A'],['NO2',-1,'nitrite','A'],['NO3',-1,'nitrate','A'],['OH',-1,'hydroxide','A'],['CN',-1,'cyanide','A'],
+['MnO4',-1,'permanganate','A'],['HCO3',-1,'bicarbonate','A','hydrogen carbonate'],['C2H3O2',-1,'acetate','A'],['CO3',-2,'carbonate','A'],
+['SO3',-2,'sulfite','A'],['SO4',-2,'sulfate','A'],['PO4',-3,'phosphate','A'],
+['HSO4',-1,'bisulfate','B','hydrogen sulfate'],['ClO',-1,'hypochlorite','B'],['ClO2',-1,'chlorite','B'],['ClO3',-1,'chlorate','B'],
+['ClO4',-1,'perchlorate','B'],['BrO3',-1,'bromate','B'],['IO3',-1,'iodate','B'],['IO4',-1,'periodate','B'],['O2',-2,'peroxide','B'],
+['CrO4',-2,'chromate','B'],['Cr2O7',-2,'dichromate','B'],['AsO4',-3,'arsenate','B'],['C2O4',-2,'oxalate','B']]
+.map(([f,q,name,set,alt])=>({f,q,name,set,alt,poly:true,kind:'poly'}));
+const NH4=POLY[0];
+const PANIONS=POLY.filter(p=>p.q<0);
+const PHOSPHITE={f:'PO3',q:-3,name:'phosphite',poly:true,kind:'poly',extra:true};
+const H_ION={f:'H',el:'H',q:1,name:'hydrogen',kind:'H'};
+const ALL_AN=MONO.concat(PANIONS);
+const ANION_BY_F={};MONO.concat(POLY,[PHOSPHITE]).forEach(a=>{ANION_BY_F[a.f]=a});
+const NM={H:['hydrogen','hydride'],B:['boron','boride'],C:['carbon','carbide'],N:['nitrogen','nitride'],O:['oxygen','oxide'],F:['fluorine','fluoride'],
+Si:['silicon','silicide'],P:['phosphorus','phosphide'],S:['sulfur','sulfide'],Cl:['chlorine','chloride'],Se:['selenium','selenide'],
+Br:['bromine','bromide'],I:['iodine','iodide'],Xe:['xenon','xenide']};
+const FIRST_EL=['B','C','N','P','Si','S','Se','Cl','Br','I','Xe','O'];
+const SECOND_EL=['O','F','Cl','Br','I','S','N','H','Se'];
+
+/* ---------- compounds ---------- */
+function part(ion,n){if(n===1)return ion.f;return (ion.poly||ion.dimer)?'('+ion.f+')'+n:ion.f+n}
+function ionic(c,a){const qc=c.q,qa=-a.q,L=lcm(qc,qa),nc=L/qc,na=L/qa;
+  const type=(c.poly||a.poly)?'poly':(c.kind==='var'?'II':'I');
+  return{kind:'ionic',type,cat:c,an:a,nc,na,formula:part(c,nc)+part(a,na),name:c.name+' '+a.name,variable:c.kind==='var',hasPoly:!!(c.poly||a.poly)}}
+function parseF(f){const out=[];f.replace(/([A-Z][a-z]?)(\d*)/g,(m,e,n)=>{out.push([e,n?+n:1]);return m});return out}
+function molName(atoms){const e1=atoms[0][0],n1=atoms[0][1],e2=atoms[1][0],n2=atoms[1][1];
+  let p2=PRE[n2];const r2=NM[e2][1];if(/^o/.test(r2)&&/[ao]$/.test(p2))p2=p2.slice(0,-1);
+  return (n1===1?'':PRE[n1])+NM[e1][0]+' '+p2+r2}
+const MOLS=('CO CO2 N2O NO NO2 N2O3 N2O4 N2O5 SO2 SO3 SF4 SF6 S2F10 S2Cl2 PCl3 PCl5 PBr3 PI3 PF5 P2O5 P4O10 P4O6 P4S3 CCl4 CF4 CBr4 CS2 '+
+ 'SiO2 SiCl4 SiF4 SiS2 NF3 NCl3 NI3 N2H4 N2F4 Cl2O ClO2 Cl2O7 ClF3 ClF5 BrF3 BrF5 IF IF5 IF7 ICl ICl3 XeF2 XeF4 XeF6 OF2 BF3 BCl3 SeO2 SeF6')
+ .split(' ').map(f=>{const atoms=parseF(f);return{kind:'molec',type:'III',formula:f,atoms,name:molName(atoms)}});
+const ACIDS=[['F','ide','fluor'],['Cl','ide','chlor'],['Br','ide','brom'],['I','ide','iod'],['S','ide','sulfur'],['CN','ide','cyan'],
+['NO3','ate','nitr'],['NO2','ite','nitr'],['SO4','ate','sulfur'],['SO3','ite','sulfur'],['PO4','ate','phosphor'],['PO3','ite','phosphor'],
+['CO3','ate','carbon'],['C2H3O2','ate','acet'],['ClO','ite','hypochlor'],['ClO2','ite','chlor'],['ClO3','ate','chlor'],['ClO4','ate','perchlor'],
+['BrO3','ate','brom'],['IO3','ate','iod'],['IO4','ate','period'],['CrO4','ate','chrom'],['Cr2O7','ate','dichrom'],['C2O4','ate','oxal'],
+['MnO4','ate','permangan'],['AsO4','ate','arsen']].map(([f,rule,root])=>{const an=ANION_BY_F[f];const nH=-an.q;
+ return{kind:'acid',type:'acid',an,nH,rule,root,formula:'H'+(nH>1?nH:'')+an.f,name:(rule==='ide'?'hydro':'')+root+(rule==='ite'?'ous':'ic')+' acid'}});
+const ACID_AN=ACIDS.map(a=>a.an);
+const ACID_ROOTS=uniq(ACIDS.map(a=>a.root));
+
+function genI(){return ionic(rnd(FIXED),rnd(MONO))}
+function genII(){for(let k=0;k<50;k++){const m=rnd(VARM),c=varIon(m,rnd(m[2])),a=rnd(MONO);if(c.dimer&&a.q===-3)continue;return ionic(c,a)}return ionic(varIon(VARM[0],3),MONO[4])}
+function genPoly(withVar){
+  if(Math.random()<0.16){const a=Math.random()<0.6?rnd(PANIONS.filter(p=>p.f!=='O2')):rnd(MONO.filter(m=>m.q>-3));return ionic(NH4,a)}
+  let c;if(withVar&&Math.random()<0.5){const m=rnd(VARM);c=varIon(m,rnd(m[2]))}else c=rnd(FIXED);
+  const pool=PANIONS.filter(p=>!(p.f==='O2'&&(c.q>2||c.kind==='var'))&&!(c.dimer&&p.q===-3));
+  return ionic(c,rnd(pool))}
+
+/* ---------- explanations ---------- */
+function pairHTML(cp){return (cp.nc>1?cp.nc+' ':'')+ionLab(cp.cat)+' + '+(cp.na>1?cp.na+' ':'')+ionLab(cp.an)}
+function explain(cp){
+  if(cp.kind==='molec'){const e1=cp.atoms[0][0],n1=cp.atoms[0][1],e2=cp.atoms[1][0],n2=cp.atoms[1][1];
+    let s='Both elements are nonmetals, so it is molecular and there are no charges to balance. Prefixes count atoms: '+
+    (n1===1?'one '+e1+' gets no prefix':n1+' '+e1+' → '+PRE[n1]+'-')+', '+n2+' '+e2+' → '+PRE[n2]+'-. The second element ends in -ide.';
+    if(/oxide$/.test(cp.name)&&/[ao]$/.test(PRE[n2]))s+=' The a or o before “oxide” is dropped.';
+    return s}
+  if(cp.kind==='acid'){const a=cp.an;const r={ide:'An -ide anion becomes hydro___ic acid',ate:'-ate becomes -ic',ite:'-ite becomes -ous'}[cp.rule];
+    return 'The anion is '+ionLab(a)+', '+a.name+'. '+r+': '+cp.name+'. It takes '+cp.nH+' H<sup>+</sup> to cancel the '+chg(a.q)+' charge, so the formula is '+fHTML(cp.formula)+'.'}
+  const c=cp.cat,a=cp.an,nc=cp.nc,na=cp.na,tot=na*-a.q;let s='';
+  if(c.kind==='var'){
+    if(c.dimer)s+='Mercury(I) is the paired ion '+ionLab(c)+': two Hg atoms, each 1+. One Hg<sub>2</sub><sup>2+</sup> balances '+na+' × '+ionLab(a)+'. ';
+    else s+=(na>1?na+' × ':'')+ionLab(a)+' = '+tot+'− in total, so '+(nc===1?'the one '+c.el+' must be':'the '+nc+' '+c.el+' atoms together must be')+' '+tot+'+. Each '+c.el+' is '+c.ox+'+, so it is '+c.base+'('+ROMAN[c.ox]+'). ';
+  } else {
+    s+=cap(c.name)+(c.poly?' is ':' always forms ')+ionLab(c)+'; '+a.name+' is '+ionLab(a)+'. '+nc+' × '+c.q+'+ = '+(nc*c.q)+'+ balances '+na+' × '+(-a.q)+'− = '+tot+'−. ';
+    if(c.el==='Zn'||c.el==='Ag')s+=cap(c.name)+' has only one common charge, so no Roman numeral. ';
+  }
+  if(cp.hasPoly)s+=((nc>1&&c.poly)||(na>1&&a.poly))?'A polyatomic ion keeps its name and goes in parentheses when you need more than one.':'A polyatomic ion keeps its own name.';
+  return s}
+
+/* ---------- distractors ---------- */
+function stem(n){return n.replace(/^(per|hypo|bi|di)/,'').slice(0,3)}
+function chargeVersions(ion,sign){return [1,2,3].map(k=>k*sign===ion.q?ion:Object.assign({},ion,{q:k*sign,fake:true}))}
+function pickWith(correct,cands,n){const others=shuffle(uniq(cands).filter(x=>x!==correct)).slice(0,n-1);return shuffle([correct].concat(others))}
+function anionNameOpts(a,pool){pool=pool||ALL_AN;const st=stem(a.name);let c=[];if(a.kind==='mono')c.push(a.elName);
+  pool.forEach(x=>{if(x.name!==a.name&&x.name.includes(st))c.push(x.name)});c=uniq(c);
+  c=shuffle(c).slice(0,3);const fill=shuffle(pool.map(x=>x.name).filter(n=>n!==a.name&&!c.includes(n)));
+  while(c.length<3&&fill.length)c.push(fill.pop());return shuffle([a.name].concat(c))}
+function siblingAnions(a,pool){pool=pool||ALL_AN;if(a.kind==='mono')return chargeVersions(a,-1);const st=stem(a.name);
+  let s=pool.filter(x=>x!==a&&x.name.includes(st));s=shuffle(s).slice(0,3);
+  const fill=shuffle(pool.filter(x=>x!==a&&!s.includes(x)&&x.kind==='poly'));while(s.length<3&&fill.length)s.push(fill.pop());
+  return shuffle([a].concat(s))}
+function cationNameOpts(c){if(c.f==='NH4')return shuffle(['ammonium','ammonia','nitrogen']);
+  const pool=c.kind==='var'?VARM.map(m=>m[1]):FIXED.map(x=>x.name);const cc=c.kind==='var'?c.base:c.name;return pickWith(cc,pool,3)}
+function trayCations(c){if(c.kind==='fixed')return chargeVersions(c,1);
+  if(c.kind==='var'){const m=VARM.find(v=>v[0]===c.el);return m[2].map(ox=>varIon(m,ox))}
+  if(c.f==='NH4')return [NH4];return [H_ION]}
+
+/* ---------- shared UI ---------- */
+function tileSpec(ion,n){return{n,q:Math.abs(ion.q),lab:ionLab(ion),poly:!!(ion.poly||ion.dimer),h:ion.kind==='H'}}
+function tileRow(T,side,interactive,matched){
+  if(!T||!T.n)return '<div class="row '+side+' empty">'+(interactive?(side==='cat'?'Tap a cation below to add a tile':'Tap an anion below to add a tile'):'')+'</div>';
+  const units=T.unk?1:T.q;const tag=interactive?'button':'div';let tiles='';
+  for(let i=0;i<T.n;i++)tiles+='<'+tag+' class="tile '+side+(T.poly?' poly':'')+(T.h?' h':'')+(T.unk?' unk':'')+'"'+(interactive?' data-act="rm'+(side==='cat'?'C':'A')+'" aria-label="Remove one tile"':'')+
+    ' style="width:calc(var(--u) * '+units+')"><span class="lbl">'+T.lab+'</span><span class="pegs">'+'<i></i>'.repeat(units)+'</span></'+tag+'>';
+  const total=T.n*units;let ex='';
+  if(matched!=null&&total>matched)ex='<div class="excess" style="left:calc(var(--u) * '+matched+');width:calc(var(--u) * '+(total-matched)+')"></div>';
+  return '<div class="row '+side+'">'+tiles+ex+'</div>'}
+function boardHTML(C,A,interactive){
+  const known=!(C&&C.unk);const tc=C?(C.unk?C.n:C.n*C.q):0,ta=A?A.n*A.q:0;
+  const matched=(known&&C&&A)?Math.min(tc,ta):null;let bal;
+  if(C&&A){if(!known)bal='<div class="bal neutral">Choose a Roman numeral to set the metal’s charge.</div>';
+    else if(tc===ta)bal='<div class="bal ok">+'+tc+' and −'+ta+': the charges cancel</div>';
+    else{const d=Math.abs(tc-ta);bal='<div class="bal bad">+'+tc+' and −'+ta+': '+d+' extra '+(tc>ta?'positive':'negative')+' charge'+(d>1?'s':'')+'</div>'}}
+  else bal='<div class="bal neutral">Add both ions to see if the charges cancel.</div>';
+  return '<div class="board" data-max="'+Math.max(tc,ta,6)+'"><div class="rows">'+tileRow(C,'cat',interactive,matched)+tileRow(A,'an',interactive,matched)+'</div>'+bal+'</div>'}
+function fitBoards(root){$$('.board',root).forEach(b=>{const w=b.clientWidth||320;const m=+b.dataset.max||6;
+  const u=Math.max(40,Math.min(66,Math.floor((w-12)/m)));b.style.setProperty('--u',u+'px')})}
+function chipRow(label,key,opts,sel){return '<div class="slot"><div class="slab">'+label+'</div><div class="chiprow">'+
+  opts.map(o=>'<button class="chip'+(sel[key]===o.v?' on':'')+'" data-act="chip" data-k="'+key+'" data-v="'+esc(o.v)+'" aria-pressed="'+(sel[key]===o.v)+'">'+o.h+'</button>').join('')+'</div></div>'}
+const plain=v=>({v,h:esc(v)});
+function segHTML(mode){return '<div class="seg" role="group" aria-label="Practice direction"><button class="'+(mode==='f2n'?'on':'')+'" data-act="mode" data-v="f2n">Formula to name</button><button class="'+(mode==='n2f'?'on':'')+'" data-act="mode" data-v="n2f">Name to formula</button></div>'}
+function tallyHTML(st){return '<div class="tally">'+st.right+' of '+st.tries+' right the first time'+(st.streak>1?' · streak '+st.streak:'')+'</div>'}
+function readoutHTML(rows){return '<dl class="readout">'+rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl>'}
+function actionsHTML(st){return '<div class="actions"><button class="btn primary" data-act="check"'+(st.done?' disabled':'')+'>Check</button><button class="btn" data-act="reveal"'+(st.done?' disabled':'')+'>Show answer</button><button class="btn" data-act="next">Next compound</button></div>'}
+function fbHTML(st){return st.fb?'<div class="fb '+st.fbClass+'" role="status">'+st.fb+'</div>':''}
+function atomsHTML(list){return '<div class="atoms" aria-label="Atom count">'+(list.length?list.map(x=>'<div class="agrp"><div class="adots">'+
+  Array.from({length:x[1]},()=>'<span class="dot '+x[2]+'">'+esc(x[0])+'</span>').join('')+'</div><div class="acount">'+x[1]+' '+esc(x[0])+'</div></div>').join(''):'<span class="dim">Pick elements to see the atoms.</span>')+'</div>'}
+function settle(st,errs,okMsg){if(errs.length){st.miss=true;st.streak=0;st.fb='<b>Not yet.</b> '+errs.join(' ');st.fbClass='bad'}
+  else{st.done=true;st.tries++;if(!st.miss){st.right++;st.streak++}st.fb='<b>Correct.</b> '+okMsg;st.fbClass='ok'}}
+function revealState(st){st.done=true;st.tries++;st.streak=0}
+
+/* ---------- ionic sections (Type I, Type II, Polyatomic) ---------- */
+function IonicSection(sec,cfg){
+  const work=$('.work',sec);const st={mode:'f2n',withVar:false,right:0,tries:0,streak:0};
+  const showNum=()=>cfg.numeral==='always'||(cfg.numeral==='auto'&&st.withVar);
+  const numCorrect=()=>st.cp.cat.kind==='var'?ROMAN[st.cp.cat.ox]:'none';
+  function next(){const cp=st.cp=cfg.gen(st);st.sel={};st.c=null;st.a=null;st.nc=0;st.na=0;st.done=false;st.miss=false;st.fb='';
+    st.opts={cat:cationNameOpts(cp.cat),an:anionNameOpts(cp.an),num:cfg.numeral==='always'?['I','II','III','IV','V','VI']:['none','I','II','III','IV']};
+    st.trayC=trayCations(cp.cat);st.trayA=siblingAnions(cp.an);render()}
+  function render(){const cp=st.cp,f2n=st.mode==='f2n';
+    let h='<div class="toolbar">'+segHTML(st.mode)+(cfg.varToggle?'<button class="toggle'+(st.withVar?' on':'')+'" data-act="var" aria-pressed="'+st.withVar+'"><i></i>Include variable-charge metals</button>':'')+tallyHTML(st)+'</div>';
+    h+='<div class="prompt"><div class="plabel">'+(f2n?'Name this compound':'Build the formula for')+'</div><div class="pbig'+(f2n?' mono':'')+'">'+(f2n?fHTML(cp.formula):esc(cp.name))+'</div></div>';
+    let C=null,A=null;
+    if(f2n){const c=cp.cat;C=tileSpec(c,cp.nc);
+      if(c.kind==='var'&&!st.done){const ox=ROMAN.indexOf(st.sel.num||'');
+        if(ox>0){const q=ox*(c.dimer?2:1);C.q=q;C.lab=fHTML(c.f)+'<sup>'+chg(q)+'</sup>'}else{C.unk=true;C.lab=fHTML(c.f)+'<sup>?</sup>'}}
+      A=tileSpec(cp.an,cp.na)}
+    else{if(st.c)C=tileSpec(st.c,st.nc);if(st.a)A=tileSpec(st.a,st.na)}
+    h+=boardHTML(C,A,!f2n&&!st.done);
+    if(f2n){h+='<div class="chips">'+chipRow('Cation','cat',st.opts.cat.map(plain),st.sel)+
+      (showNum()?chipRow('Roman numeral','num',st.opts.num.map(v=>({v,h:v==='none'?'none':'('+v+')'})),st.sel):'')+
+      chipRow('Anion','an',st.opts.an.map(plain),st.sel)+'</div>';
+      const s=st.sel;let nm='';if(s.cat)nm+=s.cat;if(showNum()&&s.num&&s.num!=='none')nm+='('+s.num+')';if(s.an)nm+=(nm?' ':'')+s.an;
+      const rows=[['Your name',nm?esc(nm):'<span class="dim">Tap chips to build the name</span>']];
+      if(st.done)rows.push(['Ion pair',pairHTML(cp)]);h+=readoutHTML(rows)}
+    else{h+='<div class="tray"><div><div class="slab">Cations</div><div class="chiprow">'+st.trayC.map((c,i)=>'<button class="tbtn cat'+(sameIon(st.c,c)?' on':'')+'" data-act="addC" data-i="'+i+'">'+ionLab(c)+'</button>').join('')+'</div></div>'+
+      '<div><div class="slab">Anions</div><div class="chiprow">'+st.trayA.map((a,i)=>'<button class="tbtn an'+(sameIon(st.a,a)?' on':'')+'" data-act="addA" data-i="'+i+'">'+ionLab(a)+'</button>').join('')+'</div></div></div>'+
+      '<p class="hint">Tap an ion to add a tile. Tap a tile to remove it. Switching to a different ion starts that row over.</p>';
+      let f='',p='';if(st.c&&st.a){f=fHTML(part(st.c,st.nc)+part(st.a,st.na));p=(st.nc>1?st.nc+' ':'')+ionLab(st.c)+' + '+(st.na>1?st.na+' ':'')+ionLab(st.a)}
+      const rows=[['Formula',f||'<span class="dim">Add both ions to build it</span>'],['Ion pair',p||'<span class="dim">none yet</span>']];
+      if(st.done)rows.push(['Name',esc(cp.name)]);h+=readoutHTML(rows)}
+    h+=actionsHTML(st)+fbHTML(st);work.innerHTML=h;fitBoards(work)}
+  function check(){const cp=st.cp;const errs=[];
+    if(st.mode==='f2n'){const s=st.sel;const need=['cat','an'].concat(showNum()?['num']:[]);
+      if(need.some(k=>!s[k])){st.fb='Pick one chip in each row first.';st.fbClass='bad';return render()}
+      const cc=cp.cat.kind==='var'?cp.cat.base:cp.cat.name;
+      if(s.cat!==cc)errs.push('The cation name is off. A metal (or ammonium) keeps its own name.');
+      if(showNum()&&s.num!==numCorrect()){const n=numCorrect();
+        errs.push(n==='none'?cap(cp.cat.name)+' has only one charge, so it takes no Roman numeral.':s.num==='none'?cap(cp.cat.base)+' can have more than one charge, so it needs a Roman numeral.':'Wrong Roman numeral. The tiles must balance, and the numeral is the charge on one metal ion.')}
+      if(s.an!==cp.an.name)errs.push(cp.an.kind==='mono'&&s.an===cp.an.elName?'A single-atom anion changes its ending to -ide.':cp.an.poly?'A polyatomic ion keeps its own name. Check the ion list.':'The anion name is off. Check the ending: -ide, -ite, or -ate.');
+    } else {
+      if(!st.c||!st.a){st.fb='Add at least one cation tile and one anion tile.';st.fbClass='bad';return render()}
+      if(!sameIon(st.c,cp.cat))errs.push(st.c.f===cp.cat.f?(cp.cat.kind==='var'?'Right metal, wrong charge. The Roman numeral tells you the charge.':'Right element, wrong charge. Group 1 is 1+, Group 2 is 2+, Al and Ga are 3+.'):'That is not the cation in the name.');
+      if(!sameIon(st.a,cp.an))errs.push(st.a.f===cp.an.f?'Right anion, wrong charge. Group 15 is 3−, Group 16 is 2−, Group 17 is 1−.':(cp.an.poly?'Wrong anion. Match the name to your ion list; -ate and -ite are different ions.':'Wrong anion. An -ide name means a single-atom anion.'));
+      if(!errs.length){const tc=st.nc*st.c.q,ta=st.na*-st.a.q;
+        if(tc!==ta)errs.push('The charges do not cancel yet. Add tiles until both rows are the same length.');
+        else if(st.nc!==cp.nc)errs.push('Balanced, but not the lowest whole-number ratio. Remove tiles from both rows.')}
+    }
+    settle(st,errs,explain(cp)+'<br>Ion pair: '+pairHTML(cp));render()}
+  function reveal(){const cp=st.cp;revealState(st);
+    if(st.mode==='f2n'){st.sel={cat:cp.cat.kind==='var'?cp.cat.base:cp.cat.name,an:cp.an.name,num:numCorrect()};
+      if(!st.opts.cat.includes(st.sel.cat))st.opts.cat.push(st.sel.cat)}
+    else{st.c=cp.cat;st.nc=cp.nc;st.a=cp.an;st.na=cp.na}
+    st.fb='<b>Answer:</b> '+fHTML(cp.formula)+' is '+esc(cp.name)+'. '+explain(cp);st.fbClass='info';render()}
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!work.contains(b))return;const act=b.dataset.act;
+    if(act==='mode'){st.mode=b.dataset.v;return next()}
+    if(act==='var'){st.withVar=!st.withVar;return next()}
+    if(act==='next')return next();
+    if(st.done)return;
+    if(act==='chip'){st.sel[b.dataset.k]=b.dataset.v;st.fb='';render()}
+    else if(act==='addC'){const ion=st.trayC[+b.dataset.i];if(sameIon(st.c,ion))st.nc=Math.min(st.nc+1,6);else{st.c=ion;st.nc=1}st.fb='';render()}
+    else if(act==='addA'){const ion=st.trayA[+b.dataset.i];if(sameIon(st.a,ion))st.na=Math.min(st.na+1,6);else{st.a=ion;st.na=1}st.fb='';render()}
+    else if(act==='rmC'){st.nc--;if(st.nc<=0){st.c=null;st.nc=0}st.fb='';render()}
+    else if(act==='rmA'){st.na--;if(st.na<=0){st.a=null;st.na=0}st.fb='';render()}
+    else if(act==='check')check();else if(act==='reveal')reveal()});
+  next();
+  return{show:()=>fitBoards(work),_st:st}}
+
+/* ---------- Type III ---------- */
+function MolecSection(sec){
+  const work=$('.work',sec);const st={mode:'f2n',right:0,tries:0,streak:0};
+  function next(){const cp=st.cp=rnd(MOLS);st.sel={};st.n1=1;st.n2=1;st.done=false;st.miss=false;st.fb='';
+    const e1=cp.atoms[0][0],e2=cp.atoms[1][0];
+    st.opts={p1:['none','mono','di','tri','tetra'],p2:PRE.slice(1),
+      e1:pickWith(NM[e1][0],FIRST_EL.map(x=>NM[x][0]),3),
+      e2:shuffle([NM[e2][1],NM[e2][0]].concat(shuffle(SECOND_EL.filter(x=>x!==e2).map(x=>NM[x][1])).slice(0,1))),
+      s1:pickWith(e1,FIRST_EL,3),s2:pickWith(e2,SECOND_EL,3)};render()}
+  function built(){const s=st.sel;return (s.p1&&s.p1!=='none'?s.p1:'')+(s.e1||'')+(s.p2||s.e2?' ':'')+(s.p2||'')+(s.e2||'')}
+  function render(){const cp=st.cp,f2n=st.mode==='f2n';
+    let h='<div class="toolbar">'+segHTML(st.mode)+tallyHTML(st)+'</div>';
+    h+='<div class="prompt"><div class="plabel">'+(f2n?'Name this compound':'Write the formula for')+'</div><div class="pbig'+(f2n?' mono':'')+'">'+(f2n?fHTML(cp.formula):esc(cp.name))+'</div></div>';
+    if(f2n){h+=atomsHTML([[cp.atoms[0][0],cp.atoms[0][1],'t'],[cp.atoms[1][0],cp.atoms[1][1],'v']]);
+      h+='<div class="chips">'+chipRow('Prefix for the first element','p1',st.opts.p1.map(v=>({v,h:v==='none'?'no prefix':v})),st.sel)+
+        chipRow('First element','e1',st.opts.e1.map(plain),st.sel)+chipRow('Prefix for the second element','p2',st.opts.p2.map(plain),st.sel)+
+        chipRow('Second element','e2',st.opts.e2.map(plain),st.sel)+'</div>';
+      h+=readoutHTML([['Your name',built().trim()?esc(built()):'<span class="dim">Tap chips to build the name</span>']])}
+    else{const s=st.sel;const list=[];if(s.s1)list.push([s.s1,st.n1,'t']);if(s.s2)list.push([s.s2,st.n2,'v']);h+=atomsHTML(list);
+      h+='<div class="chips">'+chipRow('First element','s1',st.opts.s1.map(plain),st.sel)+
+        '<div class="slot"><div class="slab">How many?</div><div class="stepper"><button data-act="dec" data-k="n1" aria-label="Fewer">−</button><span>'+st.n1+'</span><button data-act="inc" data-k="n1" aria-label="More">+</button></div></div>'+
+        chipRow('Second element','s2',st.opts.s2.map(plain),st.sel)+
+        '<div class="slot"><div class="slab">How many?</div><div class="stepper"><button data-act="dec" data-k="n2" aria-label="Fewer">−</button><span>'+st.n2+'</span><button data-act="inc" data-k="n2" aria-label="More">+</button></div></div></div>';
+      const f=(s.s1&&s.s2)?fHTML(s.s1+(st.n1>1?st.n1:'')+s.s2+(st.n2>1?st.n2:'')):'';
+      h+=readoutHTML([['Formula',f||'<span class="dim">Pick both elements</span>']])}
+    h+=actionsHTML(st)+fbHTML(st);work.innerHTML=h}
+  function check(){const cp=st.cp,s=st.sel;const e1=cp.atoms[0][0],n1=cp.atoms[0][1],e2=cp.atoms[1][0],n2=cp.atoms[1][1];const errs=[];let note='';
+    if(st.mode==='f2n'){if(!s.p1||!s.e1||!s.p2||!s.e2){st.fb='Pick one chip in each row first.';st.fbClass='bad';return render()}
+      if(s.e1!==NM[e1][0])errs.push('Check the first element. It keeps its normal name.');
+      if(s.e2!==NM[e2][1])errs.push(s.e2===NM[e2][0]?'The second element needs the -ide ending.':'Check the second element.');
+      const w1=n1===1?'none':PRE[n1];if(s.p1!==w1)errs.push(n1===1&&s.p1==='mono'?'Leave mono- off the first element.':'Count the atoms of the first element again.');
+      if(s.p2!==PRE[n2])errs.push('Count the atoms of the second element again.');
+      if(!errs.length&&built()!==cp.name)note=' Chemists drop the extra vowel, so it is written '+cp.name+'.'}
+    else{if(!s.s1||!s.s2){st.fb='Pick both elements first.';st.fbClass='bad';return render()}
+      if(s.s1!==e1||s.s2!==e2)errs.push(s.s1===e2&&s.s2===e1?'Right elements, but the order is reversed. Write them in the order of the name.':'Check which elements the name calls for.');
+      if(st.n1!==n1)errs.push('Recheck the count for the first element. No prefix means 1.');
+      if(st.n2!==n2)errs.push('Recheck the count for the second element. Its prefix is the number.')}
+    settle(st,errs,explain(cp)+note);render()}
+  function reveal(){const cp=st.cp;revealState(st);const e1=cp.atoms[0][0],n1=cp.atoms[0][1],e2=cp.atoms[1][0],n2=cp.atoms[1][1];
+    if(st.mode==='f2n')st.sel={p1:n1===1?'none':PRE[n1],e1:NM[e1][0],p2:PRE[n2],e2:NM[e2][1]};else{st.sel={s1:e1,s2:e2};st.n1=n1;st.n2=n2}
+    st.fb='<b>Answer:</b> '+fHTML(cp.formula)+' is '+esc(cp.name)+'. '+explain(cp);st.fbClass='info';render()}
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!work.contains(b))return;const act=b.dataset.act;
+    if(act==='mode'){st.mode=b.dataset.v;return next()}
+    if(act==='next')return next();if(st.done)return;
+    if(act==='chip'){st.sel[b.dataset.k]=b.dataset.v;st.fb='';render()}
+    else if(act==='inc'){st[b.dataset.k]=Math.min(10,st[b.dataset.k]+1);st.fb='';render()}
+    else if(act==='dec'){st[b.dataset.k]=Math.max(1,st[b.dataset.k]-1);st.fb='';render()}
+    else if(act==='check')check();else if(act==='reveal')reveal()});
+  next();return{show:()=>{},_st:st}}
+
+/* ---------- Acids ---------- */
+function AcidSection(sec){
+  const work=$('.work',sec);const st={mode:'f2n',right:0,tries:0,streak:0};
+  function hlRule(r){$$('#acidRules tr[data-rule]').forEach(tr=>tr.classList.toggle('hl',tr.dataset.rule===r))}
+  function next(){const cp=st.cp=rnd(ACIDS);st.sel={};st.nh=0;st.a=null;st.done=false;st.miss=false;st.fb='';hlRule(null);
+    st.opts={an:anionNameOpts(cp.an,ACID_AN),root:pickWith(cp.root,ACID_ROOTS,4)};st.trayA=siblingAnions(cp.an,ACID_AN);render()}
+  function built(){const s=st.sel;if(!s.pre&&!s.root&&!s.end)return '';return (s.pre==='hydro'?'hydro':'')+(s.root||'___')+(s.end||'___')+' acid'}
+  function render(){const cp=st.cp,f2n=st.mode==='f2n';
+    let h='<div class="toolbar">'+segHTML(st.mode)+tallyHTML(st)+'</div>';
+    h+='<div class="prompt"><div class="plabel">'+(f2n?'Name this acid':'Build the formula for')+'</div><div class="pbig'+(f2n?' mono':'')+'">'+(f2n?fHTML(cp.formula):esc(cp.name))+'</div></div>';
+    if(f2n){h+=boardHTML(tileSpec(H_ION,cp.nH),tileSpec(cp.an,1),false);
+      h+='<div class="chips">'+chipRow('Step 1: which anion is this?','an',st.opts.an.map(plain),st.sel)+
+        chipRow('Step 2: prefix','pre',[{v:'none',h:'no prefix'},{v:'hydro',h:'hydro-'}],st.sel)+
+        chipRow('Root','root',st.opts.root.map(plain),st.sel)+chipRow('Ending','end',[{v:'ic',h:'-ic'},{v:'ous',h:'-ous'}],st.sel)+'</div>';
+      const b=built();h+=readoutHTML([['Your name',b?esc(b):'<span class="dim">Tap chips to build the name</span>']])}
+    else{h+=boardHTML(st.nh?tileSpec(H_ION,st.nh):null,st.a?tileSpec(st.a,1):null,!st.done);
+      h+='<div class="tray"><div><div class="slab">Cation</div><div class="chiprow"><button class="tbtn h" data-act="addH">H<sup>+</sup></button></div></div>'+
+        '<div><div class="slab">Anion (pick one)</div><div class="chiprow">'+st.trayA.map((a,i)=>'<button class="tbtn an'+(sameIon(st.a,a)?' on':'')+'" data-act="setA" data-i="'+i+'">'+ionLab(a)+'</button>').join('')+'</div></div></div>'+
+        '<p class="hint">Tap H<sup>+</sup> to add a tile; tap a tile to remove it. An acid has one anion.</p>';
+      const f=(st.nh&&st.a)?fHTML('H'+(st.nh>1?st.nh:'')+st.a.f):'';
+      const rows=[['Formula',f||'<span class="dim">Add H<sup>+</sup> and an anion</span>']];if(st.done)rows.push(['Anion',ionLab(cp.an)+' '+cp.an.name]);h+=readoutHTML(rows)}
+    h+=actionsHTML(st)+fbHTML(st);work.innerHTML=h;fitBoards(work)}
+  function check(){const cp=st.cp,s=st.sel;const errs=[];
+    if(st.mode==='f2n'){if(!s.an||!s.pre||!s.root||!s.end){st.fb='Pick one chip in each row first.';st.fbClass='bad';return render()}
+      if(s.an!==cp.an.name)errs.push('Identify the anion first. Match the part after the H to your ion list or the periodic table.');
+      if(cp.rule==='ide'&&s.pre!=='hydro')errs.push('An -ide anion gets the hydro- prefix.');
+      if(cp.rule!=='ide'&&s.pre==='hydro')errs.push('Only -ide anions get hydro-. Anions ending in -ate or -ite never do.');
+      if(cp.rule==='ate'&&s.end!=='ic')errs.push('ate → ic.');if(cp.rule==='ite'&&s.end!=='ous')errs.push('ite → ous.');if(cp.rule==='ide'&&s.end!=='ic')errs.push('hydro- acids end in -ic.');
+      if(s.root!==cp.root)errs.push('Check the root. It comes from the anion name'+(/sulfur|phosphor/.test(cp.root)?' (sulfur and phosphorus keep a longer root: sulfuric, phosphoric).':'.'))}
+    else{if(!st.nh||!st.a){st.fb='Add H<sup>+</sup> and an anion first.';st.fbClass='bad';return render()}
+      if(!sameIon(st.a,cp.an))errs.push('Wrong anion. '+(cp.rule==='ide'?'hydro___ic acid means an -ide anion.':cp.rule==='ate'?'-ic without hydro- means an -ate anion.':'-ous means an -ite anion.'));
+      else if(st.nh!==cp.nH)errs.push(st.nh<cp.nH?'Not enough H<sup>+</sup>. Add tiles until the charges cancel.':'Too many H<sup>+</sup>. The charges should cancel exactly.')}
+    settle(st,errs,explain(cp));if(st.done)hlRule(cp.rule);render()}
+  function reveal(){const cp=st.cp;revealState(st);hlRule(cp.rule);
+    if(st.mode==='f2n')st.sel={an:cp.an.name,pre:cp.rule==='ide'?'hydro':'none',root:cp.root,end:cp.rule==='ite'?'ous':'ic'};else{st.nh=cp.nH;st.a=cp.an}
+    st.fb='<b>Answer:</b> '+fHTML(cp.formula)+' is '+esc(cp.name)+'. '+explain(cp);st.fbClass='info';render()}
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!work.contains(b))return;const act=b.dataset.act;
+    if(act==='mode'){st.mode=b.dataset.v;return next()}
+    if(act==='next')return next();if(st.done)return;
+    if(act==='chip'){st.sel[b.dataset.k]=b.dataset.v;st.fb='';render()}
+    else if(act==='addH'){st.nh=Math.min(st.nh+1,6);st.fb='';render()}
+    else if(act==='rmC'){st.nh=Math.max(0,st.nh-1);st.fb='';render()}
+    else if(act==='setA'){st.a=st.trayA[+b.dataset.i];st.fb='';render()}
+    else if(act==='rmA'){st.a=null;st.fb='';render()}
+    else if(act==='check')check();else if(act==='reveal')reveal()});
+  next();return{show:()=>fitBoards(work),_st:st}}
+
+/* ---------- Ion trainer ---------- */
+function IonTrainer(sec){
+  const work=$('.work',sec);const st={sub:'cards',set:'all',dir:'mix',best:0,timer:null,fam:{x:'Cl',n:3}};
+  const pool=()=>POLY.filter(p=>st.set==='all'||p.set===st.set);
+  const stopTimer=()=>{if(st.timer){clearInterval(st.timer);st.timer=null}};
+  function face(){return st.dir==='mix'?(Math.random()<.5?'f':'n'):(st.dir==='f2n'?'f':'n')}
+  function cardsNew(){st.q=shuffle(pool());st.total=st.q.length;st.flip=false;st.face=face()}
+  function matchNew(){const ions=shuffle(pool()).slice(0,6);st.m={cards:shuffle(ions.reduce((acc,ion,i)=>acc.concat([{p:i,face:'f',ion},{p:i,face:'n',ion}]),[])),open:[],done:[],moves:0,lock:false}}
+  function spQuestion(){const sp=st.sp;const ion=rnd(pool());const askName=Math.random()<.5;let opts;
+    if(askName){const names=POLY.filter(x=>x!==ion&&x.name.includes(stem(ion.name))).map(x=>x.name);
+      opts=pickWith(ion.name,names.concat(shuffle(POLY.map(x=>x.name))).filter(n=>n!==ion.name).slice(0,6),4).map(n=>({k:n,h:esc(n),ok:n===ion.name}))}
+    else{const key=x=>x.f+'|'+x.q;const cands=[];POLY.forEach(x=>{if(x!==ion&&x.name.includes(stem(ion.name)))cands.push(x)});
+      const sg=ion.q>0?1:-1;[1,2,3].forEach(k=>{if(k*sg!==ion.q)cands.push({f:ion.f,q:k*sg})});
+      const seen=new Set([key(ion)]);const picked=[];shuffle(cands).forEach(x=>{if(picked.length<3&&!seen.has(key(x))){seen.add(key(x));picked.push(x)}});
+      shuffle(POLY).forEach(x=>{if(picked.length<3&&!seen.has(key(x))){seen.add(key(x));picked.push(x)}});
+      opts=shuffle([ion].concat(picked)).map(x=>({k:key(x),h:ionLab(x),ok:key(x)===key(ion),f:true}))}
+    sp.cur={ion,askName,opts};sp.pick=null}
+  function spStart(){stopTimer();st.sp={score:0,miss:[],left:60,run:true};spQuestion();
+    st.timer=setInterval(()=>{const sp=st.sp;if(!sp||!sp.run){stopTimer();return}sp.left--;
+      if(sp.left<=0){sp.left=0;sp.run=false;stopTimer();st.best=Math.max(st.best,sp.score);render()}
+      else{const t=$('.sptime',work),bar=$('.timer i',work);if(t)t.textContent=sp.left+' s';if(bar)bar.style.width=(sp.left/60*100)+'%'}},1000)}
+  function head(){return '<div class="toolbar"><div class="seg" role="group" aria-label="Trainer mode">'+
+    [['cards','Flashcards'],['match','Match'],['speed','Speed round'],['fam','Patterns']].map(x=>'<button class="'+(st.sub===x[0]?'on':'')+'" data-act="sub" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
+    (st.sub!=='fam'?'<div class="seg" role="group" aria-label="Which ions"><button class="'+(st.set==='all'?'on':'')+'" data-act="set" data-v="all">All 25</button><button class="'+(st.set==='A'?'on':'')+'" data-act="set" data-v="A">List 1 (12)</button><button class="'+(st.set==='B'?'on':'')+'" data-act="set" data-v="B">List 2 (13)</button></div>':'')+'</div>'}
+  function render(){let h=head();
+    if(st.sub==='cards'){h+='<div class="toolbar"><div class="seg" role="group" aria-label="Card front"><button class="'+(st.dir==='f2n'?'on':'')+'" data-act="dir" data-v="f2n">Show formula</button><button class="'+(st.dir==='n2f'?'on':'')+'" data-act="dir" data-v="n2f">Show name</button><button class="'+(st.dir==='mix'?'on':'')+'" data-act="dir" data-v="mix">Mixed</button></div><div class="tally">'+(st.total-st.q.length)+' of '+st.total+' known</div></div>';
+      if(!st.q.length)h+='<div class="fb ok"><b>Deck done.</b> You marked all '+st.total+' ions as known.</div><div class="actions" style="margin-top:10px"><button class="btn primary" data-act="restart">Shuffle and start over</button></div>';
+      else{const c=st.q[0];const fF='<div class="big mono">'+ionLab(c)+'</div>';const fN='<div class="big">'+esc(c.name)+'</div>'+(c.alt?'<small>also called '+esc(c.alt)+'</small>':'');
+        const extra=c.f==='C2H3O2'?'<small>also written CH<sub>3</sub>COO<sup>−</sup></small>':'';
+        const front=st.face==='f'?fF:fN, back=st.face==='f'?fN:fF+extra;
+        h+='<div class="fcard'+(st.flip?' flip':'')+'" data-act="flip" role="button" tabindex="0" aria-label="Flip card"><div class="in"><div class="face front">'+front+'<small>tap to flip</small></div><div class="face back">'+back+'</div></div></div>'+
+          '<div class="actions"><button class="btn" data-act="again"'+(st.flip?'':' disabled')+'>Again</button><button class="btn primary" data-act="got"'+(st.flip?'':' disabled')+'>Got it</button><button class="btn" data-act="restart">Shuffle deck</button></div>'}}
+    else if(st.sub==='match'){const m=st.m;const all=m.done.length===6;
+      h+='<p class="hint" style="margin:0 0 10px">Flip two cards. Match each formula to its name. Moves: '+m.moves+'</p><div class="mgrid">'+
+        m.cards.map((c,i)=>{const open=m.open.includes(i),done=m.done.includes(c.p);const show=open||done;
+          return '<button class="mcard'+(show?(done?' done':' open'):'')+(show?' '+c.face:'')+'" data-act="mflip" data-i="'+i+'" aria-label="'+(show?'':'Hidden card')+'">'+(show?(c.face==='f'?ionLab(c.ion):esc(c.ion.name)):'')+'</button>'}).join('')+'</div>'+
+        (all?'<div class="fb ok"><b>All matched</b> in '+m.moves+' moves. Six pairs is a perfect score.</div>':'')+
+        '<div class="actions" style="margin-top:10px"><button class="btn'+(all?' primary':'')+'" data-act="mnew">New board</button></div>'}
+    else if(st.sub==='speed'){const sp=st.sp;
+      if(!sp)h+='<p>Answer as many as you can in 60 seconds. Watch the charges: some choices have the right atoms and the wrong charge.</p><div class="actions"><button class="btn amber big" data-act="spstart">Start round</button></div>'+(st.best?'<p class="hint" style="margin-top:10px">Best this session: '+st.best+'</p>':'');
+      else if(sp.run){const q=sp.cur;
+        h+='<div class="toolbar"><span class="tally">Score '+sp.score+'</span><span class="tally sptime">'+sp.left+' s</span></div><div class="timer"><i style="width:'+(sp.left/60*100)+'%"></i></div>'+
+          '<div class="prompt"><div class="plabel">'+(q.askName?'Which name matches?':'Which formula matches?')+'</div><div class="pbig'+(q.askName?' mono':'')+'">'+(q.askName?ionLab(q.ion):esc(q.ion.name))+'</div></div>'+
+          '<div class="opts">'+q.opts.map((o,i)=>{let cls='';if(sp.pick!=null){if(o.ok)cls=' right';else if(i===sp.pick)cls=' wrong'}return '<button class="opt'+(o.f?' f':'')+cls+'" data-act="sp" data-i="'+i+'">'+o.h+'</button>'}).join('')+'</div>'}
+      else{h+='<div class="score"><div class="pct">'+sp.score+'</div><div><div class="band m">correct in 60 seconds</div><div class="tally">Best this session: '+st.best+'</div></div></div>';
+        if(sp.miss.length)h+='<p class="slab">Review these</p><table class="ref">'+uniq(sp.miss).map(f=>{const x=POLY.find(p=>p.f===f);return '<tr><td class="mono">'+ionLab(x)+'</td><td>'+esc(x.name)+'</td></tr>'}).join('')+'</table>';
+        h+='<div class="actions" style="margin-top:12px"><button class="btn amber" data-act="spstart">Play again</button></div>'}}
+    else{const F=st.fam;const root={Cl:'chlor',Br:'brom',I:'iod'}[F.x];const nm=[null,'hypo'+root+'ite',root+'ite',root+'ate','per'+root+'ate'];
+      const f=F.x+'O'+(F.n>1?F.n:'');const onList=POLY.find(p=>p.f===f);
+      h+='<div class="panel" style="background:var(--bg2)"><div class="slab">Halogen oxyanions: one pattern, many ions</div>'+
+        chipRow('Halogen','x',['Cl','Br','I'].map(v=>({v,h:v})),{x:F.x})+'<div class="ladder">'+[1,2,3,4].map(n=>{const ff=F.x+'O'+(n>1?n:'');
+          return '<div class="'+(n===F.n?'on':'')+'"><button data-act="famn" data-v="'+n+'" style="all:unset;cursor:pointer;display:block"><span class="mono">'+ionHTML(ff,-1)+'</span>'+nm[n]+'</button></div>'}).join('')+'</div>'+
+        atomsHTML([[F.x,1,'t'],['O',F.n,'v']])+
+        '<p style="margin:0 0 6px"><b>'+ionHTML(f,-1)+'</b> is <b>'+nm[F.n]+'</b>. <span class="badge '+(onList?'in':'out')+'">'+(onList?'on your list':'not on your list, same pattern')+'</span></p>'+
+        '<p class="hint" style="margin:0">The -ate ion is the starting point. -ite has one fewer O. per-…-ate has one more O than -ate, and hypo-…-ite has one fewer O than -ite. The charge never changes.</p></div>'+
+        '<div class="pcards">'+
+        '<div class="panel"><h4>-ate and -ite: same charge, one fewer O</h4><p>'+ionHTML('NO3',-1)+' nitrate → '+ionHTML('NO2',-1)+' nitrite<br>'+ionHTML('SO4',-2)+' sulfate → '+ionHTML('SO3',-2)+' sulfite</p></div>'+
+        '<div class="panel"><h4>bi- means add H<sup>+</sup></h4><p>The charge goes up by one.<br>'+ionHTML('CO3',-2)+' carbonate → '+ionHTML('HCO3',-1)+' bicarbonate<br>'+ionHTML('SO4',-2)+' sulfate → '+ionHTML('HSO4',-1)+' bisulfate</p></div>'+
+        '<div class="panel"><h4>di- means two joined units</h4><p>'+ionHTML('CrO4',-2)+' chromate → '+ionHTML('Cr2O7',-2)+' dichromate. The charge stays 2−.</p></div>'+
+        '<div class="panel"><h4>Same group, same pattern</h4><p>P and As are both in Group 15: '+ionHTML('PO4',-3)+' phosphate, '+ionHTML('AsO4',-3)+' arsenate.</p></div>'+
+        '<div class="panel"><h4>Learn these as they are</h4><p>'+ionHTML('NH4',1)+' ammonium (the only positive one), '+ionHTML('OH',-1)+' hydroxide, '+ionHTML('CN',-1)+' cyanide, '+ionHTML('C2H3O2',-1)+' acetate, '+ionHTML('C2O4',-2)+' oxalate, '+ionHTML('MnO4',-1)+' permanganate, '+ionHTML('O2',-2)+' peroxide</p></div>'+
+        '</div>'}
+    work.innerHTML=h}
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!work.contains(b))return;const act=b.dataset.act;
+    if(act==='sub'){stopTimer();st.sub=b.dataset.v;st.sp=null;if(st.sub==='cards')cardsNew();if(st.sub==='match')matchNew();return render()}
+    if(act==='set'){stopTimer();st.set=b.dataset.v;st.sp=null;cardsNew();matchNew();return render()}
+    if(act==='dir'){st.dir=b.dataset.v;st.face=face();st.flip=false;return render()}
+    if(act==='flip'){st.flip=!st.flip;return render()}
+    if(act==='got'){st.q.shift();st.flip=false;st.face=face();return render()}
+    if(act==='again'){const c=st.q.shift();st.q.splice(Math.min(3,st.q.length),0,c);st.flip=false;st.face=face();return render()}
+    if(act==='restart'){cardsNew();return render()}
+    if(act==='mnew'){matchNew();return render()}
+    if(act==='mflip'){const m=st.m,i=+b.dataset.i;if(m.lock||m.done.includes(m.cards[i].p)||m.open.includes(i))return;m.open.push(i);
+      if(m.open.length===2){m.moves++;const x=m.cards[m.open[0]],y=m.cards[m.open[1]];
+        if(x.p===y.p){m.done.push(x.p);m.open=[]}else{m.lock=true;setTimeout(()=>{if(st.m!==m)return;m.open=[];m.lock=false;render()},900)}}
+      return render()}
+    if(act==='spstart'){spStart();return render()}
+    if(act==='sp'){const sp=st.sp;if(!sp||!sp.run||sp.pick!=null)return;const i=+b.dataset.i;sp.pick=i;
+      if(sp.cur.opts[i].ok)sp.score++;else sp.miss.push(sp.cur.ion.f);render();
+      setTimeout(()=>{if(st.sp!==sp||!sp.run)return;spQuestion();render()},sp.cur.opts[i].ok?350:1100);return}
+    if(act==='chip'&&b.dataset.k==='x'){st.fam.x=b.dataset.v;return render()}
+    if(act==='famn'){st.fam.n=+b.dataset.v;return render()}});
+  sec.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('fcard')){e.preventDefault();st.flip=!st.flip;render();const c=$('.fcard',work);if(c)c.focus()}});
+  cardsNew();matchNew();render();
+  return{show:()=>{},hide:()=>{stopTimer();if(st.sp&&st.sp.run){st.sp=null;render()}},_st:st}}
+
+/* ---------- grading (quiz) ---------- */
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+function normDigits(s){return s.replace(/[₀-₉]/g,d=>SUBD.indexOf(d)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,d=>SUPD.indexOf(d))}
+function normName(s){return String(s||'').toLowerCase().replace(/[()\[\]]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim()
+  .replace(/aluminium/g,'aluminum').replace(/sulph/g,'sulf').replace(/caesium/g,'cesium').replace(/([ao])oxide/g,'oxide')}
+function normF(s){return normDigits(String(s||'')).replace(/\s+/g,'').replace(/CH3COO/g,'C2H3O2')}
+function normIon(s){return normDigits(String(s||'')).replace(/⁺/g,'+').replace(/[⁻−–—]/g,'-').replace(/[\s^()\[\]]/g,'').replace(/CH3COO/g,'C2H3O2')}
+function ionForms(ion){const n=Math.abs(ion.q),sg=ion.q>0?'+':'-';const ch=n===1?[sg,'1'+sg,sg+'1']:[n+sg,sg+n];return ch.map(c=>ion.f+c)}
+function acceptedNames(cp){const a=[cp.name];if(cp.kind==='ionic'){if(cp.an.alt)a.push(cp.cat.name+' '+cp.an.alt)}return a.map(normName)}
+const hasNumeral=n=>/\b(i|ii|iii|iv|v|vi|vii)\b/.test(n);
+function nameOK(cp,v){return acceptedNames(cp).includes(normName(v))}
+function nameHint(cp,v){const n=normName(v);if(!n)return 'No answer entered.';
+  if(cp.kind==='ionic'){
+    if(cp.variable&&!hasNumeral(n))return 'This metal can have more than one charge, so the name needs a Roman numeral.';
+    if(!cp.variable&&cp.cat.kind==='fixed'&&hasNumeral(n))return cap(cp.cat.name)+' has only one charge, so leave out the Roman numeral.';
+    if(cp.variable&&hasNumeral(n)&&n.indexOf(normName(cp.cat.name))<0&&n.indexOf(cp.cat.base)===0)return 'Wrong Roman numeral. Use the anion charges to work out the metal’s charge.';
+    if(cp.an.kind==='mono'&&n.indexOf(cp.an.elName)>=0)return 'A single-atom anion ends in -ide.';
+    if(cp.an.poly&&n.indexOf(cp.an.name)<0)return 'Check the polyatomic ion name against your list.';
+    return 'Compare your name with the correct one.'}
+  if(cp.kind==='acid'){if(!/acid$/.test(n))return 'An acid name ends with the word “acid”.';
+    if(cp.rule!=='ide'&&n.indexOf('hydro')===0)return 'Only -ide anions get hydro-.';
+    if(cp.rule==='ide'&&n.indexOf('hydro')!==0)return 'An -ide anion needs the hydro- prefix.';
+    if(cp.rule==='ate'&&/ous acid$/.test(n))return 'ate → ic.';if(cp.rule==='ite'&&/ic acid$/.test(n))return 'ite → ous.';
+    return 'Check the root of the anion name.'}
+  if(n.indexOf('mono')===0)return 'Leave mono- off the first element.';
+  return 'Recount the atoms and match each count to its prefix.'}
+function formulaOK(cp,v){const n=normF(v);const ok=[normF(cp.formula)];if(cp.kind==='acid'&&cp.an.f==='C2H3O2')ok.push('C2H3O2H');return ok.includes(n)}
+function formulaHint(cp,v){const n=normF(v),f=normF(cp.formula);if(!n)return 'No answer entered.';
+  if(n.toLowerCase()===f.toLowerCase())return 'Check capital letters. Each element symbol starts with a capital letter.';
+  if(n.replace(/[()]/g,'')===f.replace(/[()]/g,''))return 'Put parentheses around a polyatomic ion when there is more than one of it.';
+  if(n.replace(/[\d()]/g,'')===f.replace(/[\d()]/g,''))return cp.kind==='molec'?'Right elements, wrong numbers. Each prefix is a subscript.':'Right elements, wrong numbers. Recheck the charges and balance them.';
+  return 'Recheck which ions or elements the name calls for.'}
+function parseCount(s){s=normDigits(String(s||'')).trim();if(!s)return 1;return /^\d+$/.test(s)?parseInt(s,10):-1}
+function ionOK(ion,s){return ionForms(ion).includes(normIon(s))}
+function pairOK(cp,inp){return parseCount(inp.c1)===cp.nc&&ionOK(cp.cat,inp.c2)&&parseCount(inp.a1)===cp.na&&ionOK(cp.an,inp.a2)}
+function pairHint(cp,inp){if(!String(inp.c2||'').trim()||!String(inp.a2||'').trim())return 'Fill in both ions.';
+  const ci=ionOK(cp.cat,inp.c2),ai=ionOK(cp.an,inp.a2);
+  if(ci&&ai)return 'Right ions. Check how many of each you need.';
+  if(!/[+\-⁺⁻−]\s*\d*$/.test(String(inp.c2).trim())||!/[+\-⁺⁻−]\s*\d*$/.test(String(inp.a2).trim()))return 'Include each ion’s charge, like Al3+ or O2-.';
+  return 'Check the ions and their charges.'}
+
+/* ---------- Quiz ---------- */
+const TYPE_LABEL={I:'Type I',II:'Type II',III:'Type III',poly:'Polyatomic',acid:'Acids'};
+const GEN={I:genI,II:genII,III:()=>rnd(MOLS),poly:()=>genPoly(true),acid:()=>rnd(ACIDS)};
+const FLOWQ={acid:'Is it an acid? (H written first with an anion, or the name ends in “acid”)',ionic:'Does it start with a metal or ammonium (NH<sub>4</sub><sup>+</sup>)?',var:'Can the metal have more than one charge?',poly:'Does it contain a polyatomic ion?'};
+function flowSeq(cp){if(cp.kind==='acid')return['acid'];if(cp.kind==='molec')return['acid','ionic'];if(cp.cat.f==='NH4')return['acid','ionic','poly'];return['acid','ionic','var','poly']}
+function flowTruth(cp){return{acid:cp.kind==='acid',ionic:cp.kind==='ionic',var:!!cp.variable,poly:!!cp.hasPoly}}
+function flowWhy(cp,k){const t=flowTruth(cp)[k];
+  if(k==='acid')return t?'It is H<sup>+</sup> joined to '+cp.an.name+'.':'It is not H written first with an anion, and the name has no “acid”.';
+  if(k==='ionic')return t?(cp.cat.f==='NH4'?'It starts with ammonium.':cap(cp.cat.el==='Hg'?'mercury':(cp.cat.base||cp.cat.name))+' is a metal.'):'Both elements are nonmetals.';
+  if(k==='var'){if(t){const m=VARM.find(v=>v[0]===cp.cat.el);return cap(m[1])+' can be '+m[2].map(q=>q+'+').join(' or ')+'.'}return cap(cp.cat.name)+' only forms '+chg(cp.cat.q)+'.'}
+  if(k==='poly'){if(t){const p=cp.cat.poly?cp.cat:cp.an;return p.name+' ('+ionLab(p)+') is polyatomic.'}return 'Both ions are single atoms.'}}
+function leafText(cp){if(cp.kind==='acid')return '<b>Acid.</b> Name it from the anion ending: -ide → hydro___ic, -ate → -ic, -ite → -ous.';
+  if(cp.kind==='molec')return '<b>Molecular (Type III).</b> Use prefixes; no charges.';
+  const parts=[];if(cp.variable)parts.push('Roman numeral for the metal');if(cp.hasPoly)parts.push('keep the polyatomic name');
+  return '<b>Ionic: '+TYPE_LABEL[cp.type]+(cp.type==='poly'&&cp.variable?' with a variable-charge metal':'')+'.</b> Cation name + anion name'+(parts.length?'; '+parts.join(', '):'')+'. Then balance the ion pair.'}
+function Quiz(sec){
+  const work=$('.work',sec);
+  const st={phase:'setup',n:10,types:{I:true,II:true,III:true,poly:true,acid:true},dir:'mix',items:[],i:0};
+  const newItem=(cp,dir)=>({cp,dir,flowIdx:0,flowAns:{},flowWrong:false,flowDone:false,submitted:false,inputs:{},grade:{}});
+  function build(){const types=Object.keys(st.types).filter(k=>st.types[k]);let seq=[];while(seq.length<st.n)seq=seq.concat(shuffle(types));seq=shuffle(seq.slice(0,st.n));
+    const used=new Set();st.items=seq.map(t=>{let cp;for(let k=0;k<40;k++){cp=GEN[t]();if(!used.has(cp.formula))break}used.add(cp.formula);
+      const dir=st.dir==='mix'?(Math.random()<.5?'f2n':'n2f'):st.dir;return newItem(cp,dir)});st.i=0;st.phase='q'}
+  const cur=()=>st.items[st.i];
+  function readInputs(){const it=cur();if(!it)return;const g=id=>{const el=$('#'+id,work);return el?el.value:undefined};
+    ['name','formula','c1','c2','a1','a2'].forEach(k=>{const v=g('q_'+k);if(v!==undefined)it.inputs[k]=v})}
+  function grade(it){const cp=it.cp,g={};
+    if(it.dir==='f2n'){g.ans=nameOK(cp,it.inputs.name);g.ansMsg=g.ans?'':nameHint(cp,it.inputs.name)}
+    else{g.ans=formulaOK(cp,it.inputs.formula);g.ansMsg=g.ans?'':formulaHint(cp,it.inputs.formula)}
+    if(cp.kind==='ionic'){g.pair=pairOK(cp,it.inputs);g.pairMsg=g.pair?'':pairHint(cp,it.inputs)}
+    it.grade=g;it.submitted=true;it.pts=(it.flowWrong?0:1)+(g.ans?1:0)+(cp.kind==='ionic'&&g.pair?1:0);it.max=cp.kind==='ionic'?3:2}
+  function setupHTML(){const t=st.types;
+    return '<div class="qset">'+
+    chipRow('Number of questions','n',[10,15,20].map(v=>({v:String(v),h:String(v)})),{n:String(st.n)})+
+    '<div class="slot"><div class="slab">Include these types (tap to turn on or off)</div><div class="chiprow">'+Object.keys(TYPE_LABEL).map(k=>'<button class="chip'+(t[k]?' on':'')+'" data-act="qt" data-v="'+k+'" aria-pressed="'+t[k]+'">'+TYPE_LABEL[k]+'</button>').join('')+'</div></div>'+
+    chipRow('Direction','dir',[{v:'mix',h:'Mixed'},{v:'f2n',h:'Formula to name'},{v:'n2f',h:'Name to formula'}],{dir:st.dir})+
+    '<div><button class="btn amber big" data-act="start"'+(Object.values(t).some(Boolean)?'':' disabled')+'>Start quiz</button></div>'+
+    '<p class="hint" style="margin:0">Each question is worth up to 3 points: 1 for choosing the type, 1 for the name or formula, and 1 for the ion pair (ionic compounds only). Mastery is 90% or higher, Proficient is 70–89%, and Review is below 70%.</p></div>'}
+  function qHTML(){const it=cur(),cp=it.cp,n=st.items.length;const seq=flowSeq(cp);
+    let h='<div class="qhead"><div class="qprog"><i style="width:'+(st.i/n*100)+'%"></i></div><span>Question '+(st.i+1)+' of '+n+'</span></div>';
+    h+='<div class="prompt"><div class="plabel">'+(it.dir==='f2n'?'Name this compound':'Write the formula for')+'</div><div class="pbig'+(it.dir==='f2n'?' mono':'')+'">'+(it.dir==='f2n'?fHTML(cp.formula):esc(cp.name))+'</div></div>';
+    h+='<div class="step">1. Decide the type</div><div class="flow">';
+    seq.forEach((k,idx)=>{if(idx>it.flowIdx)return;const a=it.flowAns[k];
+      if(a){const truth=flowTruth(cp)[k];h+='<div class="fnode '+(a.ok?'ok':'bad')+'"><span class="q">'+FLOWQ[k]+'</span><span class="ans">'+(a.given?'Yes':'No')+(a.ok?' ✓':' ✗')+'</span>'+(a.ok?'':'<span class="why">Correct answer: '+(truth?'Yes':'No')+'. '+flowWhy(cp,k)+'</span>')+'</div>'}
+      else if(!it.flowDone)h+='<div class="fnode cur"><span class="q">'+FLOWQ[k]+'</span><span class="yn"><button class="btn" data-act="fy">Yes</button><button class="btn" data-act="fn">No</button></span></div>'});
+    if(cp.kind==='ionic'&&cp.cat.f==='NH4'&&it.flowIdx>=2)h+='<div class="fnode auto"><span class="q">Ammonium always has a 1+ charge, so the variable-charge question is skipped.</span></div>';
+    if(it.flowDone)h+='<div class="leaf">'+leafText(cp)+'</div>';
+    h+='</div>';
+    if(it.flowDone){const dis=it.submitted?' disabled':'';const v=k=>esc(it.inputs[k]||'');const ia='autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+      h+='<div class="step">2. Write your answer</div>';
+      if(it.dir==='f2n')h+='<label class="fld"><span>Name</span><input id="q_name" type="text" '+ia+' value="'+v('name')+'"'+dis+' placeholder="e.g. iron(III) oxide"></label>';
+      else h+='<label class="fld"><span>Formula</span><input id="q_formula" type="text" '+ia+' value="'+v('formula')+'"'+dis+' placeholder="e.g. Fe2O3"><span class="fprev" id="q_prev" aria-hidden="true">'+fHTML(it.inputs.formula||'')+'</span></label>';
+      if(cp.kind==='ionic')h+='<div class="fld"><span>Balanced ion pair</span><div class="pairin"><input id="q_c1" class="num" inputmode="numeric" '+ia+' placeholder="#" aria-label="Number of cations" value="'+v('c1')+'"'+dis+'><input id="q_c2" '+ia+' placeholder="cation, e.g. Al3+" aria-label="Cation with charge" value="'+v('c2')+'"'+dis+'><span>+</span><input id="q_a1" class="num" inputmode="numeric" '+ia+' placeholder="#" aria-label="Number of anions" value="'+v('a1')+'"'+dis+'><input id="q_a2" '+ia+' placeholder="anion, e.g. O2-" aria-label="Anion with charge" value="'+v('a2')+'"'+dis+'></div><small>Leave the number blank if it is 1. Type charges like 3+ or 2-.</small></div>';
+      if(!it.submitted)h+='<div class="actions"><button class="btn primary" data-act="submit">Check answer</button></div>';
+      else{const g=it.grade;h+='<div class="grade">';
+        h+='<div class="gline '+(it.flowWrong?'bad':'ok')+'">'+(it.flowWrong?'✗':'✓')+' Type: '+TYPE_LABEL[cp.type]+'</div>';
+        h+='<div class="gline '+(g.ans?'ok':'bad')+'">'+(g.ans?'✓':'✗')+' '+(it.dir==='f2n'?'Name: <span class="mono">'+esc(cp.name)+'</span>':'Formula: <span class="mono">'+fHTML(cp.formula)+'</span>')+(g.ans?'':'<br><span class="dim">'+g.ansMsg+'</span>')+'</div>';
+        if(cp.kind==='ionic')h+='<div class="gline '+(g.pair?'ok':'bad')+'">'+(g.pair?'✓':'✗')+' Ion pair: <span class="mono">'+pairHTML(cp)+'</span>'+(g.pair?'':'<br><span class="dim">'+g.pairMsg+'</span>')+'</div>';
+        h+='<div class="gline" style="border-color:var(--line)">'+explain(cp)+'</div></div>';
+        h+='<div class="actions" style="margin-top:12px"><button class="btn amber" data-act="qnext">'+(st.i+1<n?'Next question':'See results')+'</button></div>'}}
+    return h}
+  function resultsHTML(){let pts=0,max=0;const byT={},bySk={cls:[0,0],ans:[0,0],pair:[0,0]};
+    st.items.forEach(it=>{pts+=it.pts;max+=it.max;const t=it.cp.type;byT[t]=byT[t]||[0,0];byT[t][0]+=it.pts;byT[t][1]+=it.max;
+      bySk.cls[0]+=it.flowWrong?0:1;bySk.cls[1]++;bySk.ans[0]+=it.grade.ans?1:0;bySk.ans[1]++;if(it.cp.kind==='ionic'){bySk.pair[0]+=it.grade.pair?1:0;bySk.pair[1]++}});
+    const pct=max?Math.round(pts/max*100):0;const band=pct>=90?['m','Mastery','Ready for the test on this mix of types.']:pct>=70?['p','Proficient','Solid work. Review the missed items below.']:['r','Review','Go back to the practice tabs for the types below with the lowest scores.'];
+    let h='<div class="score"><div class="pct">'+pct+'%</div><div><div class="band '+band[0]+'">'+band[1]+'</div><div class="tally">'+pts+' of '+max+' points. '+band[2]+'</div></div></div>';
+    h+='<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><div><div class="slab">By type</div><table class="ref">'+Object.keys(TYPE_LABEL).filter(k=>byT[k]).map(k=>'<tr><td>'+TYPE_LABEL[k]+'</td><td class="mono">'+byT[k][0]+' / '+byT[k][1]+'</td></tr>').join('')+'</table></div>'+
+      '<div><div class="slab">By skill</div><table class="ref"><tr><td>Choosing the type</td><td class="mono">'+bySk.cls[0]+' / '+bySk.cls[1]+'</td></tr><tr><td>Name or formula</td><td class="mono">'+bySk.ans[0]+' / '+bySk.ans[1]+'</td></tr>'+(bySk.pair[1]?'<tr><td>Ion pairs</td><td class="mono">'+bySk.pair[0]+' / '+bySk.pair[1]+'</td></tr>':'')+'</table></div></div>';
+    const missed=st.items.filter(it=>it.pts<it.max);
+    if(missed.length){h+='<div class="slab" style="margin-top:14px">Missed points</div><table class="ref"><tr><th>Question</th><th>Correct answer</th></tr>'+missed.map(it=>{const cp=it.cp;
+      return '<tr><td>'+(it.dir==='f2n'?'<span class="mono">'+fHTML(cp.formula)+'</span>':esc(cp.name))+'</td><td>'+(it.dir==='f2n'?esc(cp.name):'<span class="mono">'+fHTML(cp.formula)+'</span>')+(cp.kind==='ionic'?'<br><span class="mono dim">'+pairHTML(cp)+'</span>':'')+'</td></tr>'}).join('')+'</table>'}
+    h+='<div class="actions" style="margin-top:14px">'+(missed.length?'<button class="btn amber" data-act="retry">Retry missed questions</button>':'')+'<button class="btn" data-act="new">New quiz</button></div>';
+    return h}
+  function render(){work.innerHTML=st.phase==='setup'?setupHTML():st.phase==='q'?qHTML():resultsHTML()}
+  function flow(yes){const it=cur();const seq=flowSeq(it.cp);const k=seq[it.flowIdx];const ok=yes===flowTruth(it.cp)[k];it.flowAns[k]={given:yes,ok};if(!ok)it.flowWrong=true;it.flowIdx++;if(it.flowIdx>=seq.length)it.flowDone=true;render()}
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!work.contains(b))return;const act=b.dataset.act;
+    if(act==='chip'){if(b.dataset.k==='n')st.n=+b.dataset.v;if(b.dataset.k==='dir')st.dir=b.dataset.v;return render()}
+    if(act==='qt'){st.types[b.dataset.v]=!st.types[b.dataset.v];return render()}
+    if(act==='start'){build();return render()}
+    if(act==='fy'||act==='fn')return flow(act==='fy');
+    if(act==='submit'){readInputs();grade(cur());return render()}
+    if(act==='qnext'){if(st.i+1<st.items.length){st.i++;}else st.phase='done';render();work.scrollIntoView&&window.scrollTo&&window.scrollTo({top:sec.offsetTop-10,behavior:'auto'});return}
+    if(act==='retry'){st.items=st.items.filter(it=>it.pts<it.max).map(it=>newItem(it.cp,it.dir));st.i=0;st.phase='q';return render()}
+    if(act==='new'){st.phase='setup';return render()}});
+  sec.addEventListener('input',e=>{if(e.target.id==='q_formula'){const p=$('#q_prev',work);if(p)p.innerHTML=fHTML(e.target.value)}});
+  sec.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){const it=cur();if(it&&it.flowDone&&!it.submitted){e.preventDefault();readInputs();grade(it);render()}}});
+  render();return{show:()=>{},_st:st,_grade:grade,_cur:cur,_render:render}}
+
+/* ---------- periodic table + ion tables ---------- */
+const PT=[['H',1,1],['He',1,18]];
+const g23=[1,2,13,14,15,16,17,18];
+'Li Be B C N O F Ne'.split(' ').forEach((s,i)=>PT.push([s,2,g23[i]]));
+'Na Mg Al Si P S Cl Ar'.split(' ').forEach((s,i)=>PT.push([s,3,g23[i]]));
+['K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba La Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn']
+ .forEach((row,p)=>row.split(' ').forEach((s,i)=>PT.push([s,p+4,i+1])));
+const NM_ONLY={H:'hydrogen',B:'boron',C:'carbon',Si:'silicon',Xe:'xenon'};
+function elClass(s){if(FIXED.some(x=>x.f===s))return 'fx';if(VARM.some(x=>x[0]===s))return 'vr';if(MONO.some(x=>x.f===s))return 'an';if(NM_ONLY[s])return 'nm';return ''}
+function ptCaption(s){const fx=FIXED.find(x=>x.f===s);if(fx)return '<b>'+cap(fx.name)+'</b>: always '+ionLab(fx)+'. No Roman numeral.';
+  const v=VARM.find(x=>x[0]===s);if(v)return '<b>'+cap(v[1])+'</b>: '+v[2].map(q=>q+'+').join(' or ')+'. Needs a Roman numeral.'+(s==='Hg'?' Mercury(I) is Hg<sub>2</sub><sup>2+</sup>.':'');
+  const m=MONO.find(x=>x.f===s);if(m)return '<b>'+cap(m.elName)+'</b>: forms '+m.name+', '+ionLab(m)+'. With another nonmetal it forms a molecular compound.';
+  if(NM_ONLY[s])return '<b>'+cap(NM_ONLY[s])+'</b>: nonmetal. With another nonmetal it forms a molecular compound.';
+  return '<b>'+s+'</b>: not used in this unit’s practice.'}
+$$('[data-pt]').forEach(el=>{el.innerHTML=PT.map(x=>'<button class="pe '+elClass(x[0])+'" style="grid-row:'+x[1]+';grid-column:'+x[2]+'" data-el="'+x[0]+'" aria-label="'+x[0]+'">'+x[0]+'</button>').join('')});
+document.addEventListener('click',e=>{const b=e.target.closest('.pe');if(!b)return;const box=b.closest('.ptbox');$('.ptcap',box).innerHTML=ptCaption(b.dataset.el);$$('.pe.sel',box).forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+const ionTable=set=>'<table class="ref">'+POLY.filter(p=>p.set===set).map(p=>'<tr><td class="mono">'+ionLab(p)+'</td><td>'+esc(p.name)+'</td></tr>').join('')+'</table>';
+$$('.iontable').forEach(el=>{el.innerHTML='<div class="slab">List 1</div>'+ionTable('A')+'<div class="slab" style="margin-top:10px">List 2</div>'+ionTable('B')});
+
+/* ---------- boot ---------- */
+const S={
+  t1:IonicSection($('#t1'),{gen:genI,numeral:'none'}),
+  t2:IonicSection($('#t2'),{gen:genII,numeral:'always'}),
+  t3:MolecSection($('#t3')),
+  tp:IonicSection($('#tp'),{gen:st=>genPoly(st.withVar),numeral:'auto',varToggle:true}),
+  ta:AcidSection($('#ta')),
+  ti:IonTrainer($('#ti')),
+  tq:Quiz($('#tq'))};
+let current='t1';
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{const id=t.dataset.tab;if(id===current)return;
+  if(S[current].hide)S[current].hide();current=id;
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));$$('.sec').forEach(s=>s.classList.toggle('on',s.id===id));
+  if(S[id].show)S[id].show()}));
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const s=document.getElementById(current);if(s)fitBoards(s)},120)});
+window.__NOM={S,MOLS,ACIDS,POLY,genI,genII,genPoly,nameOK,formulaOK,pairOK,normName,normF,ionic,FIXED,MONO,VARM,varIon};
+})();
+</script>
+</body>
+</html>
